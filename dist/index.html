@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#11120f">
+<meta name="description" content="Спектр частот, звуковая волна и динамика музыки в реальном времени.">
+<title>PULSE — визуализатор музыки</title>
+<style>
+:root{color-scheme:dark;--bg:#11120f;--panel:#191a16;--line:#30322a;--ink:#f0f0e8;--muted:#a6a99a;--lime:#d7fc70;--violet:#bfacfb;--coral:#ff9f82;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,sans-serif}button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible{outline:2px solid var(--lime);outline-offset:4px}.shell{width:min(1440px,calc(100% - 80px));margin:auto}
+header{border-bottom:1px solid var(--line)}.top{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:14px}.brand{display:flex;align-items:center;gap:12px;font-size:21px;font-weight:900;letter-spacing:.13em}.mark{width:36px;height:36px;border-radius:9px;background:var(--lime);display:flex;align-items:center;justify-content:center;gap:3px}.mark i{display:block;width:3px;border-radius:3px;background:#202616}.mark i:nth-child(1),.mark i:nth-child(5){height:8px}.mark i:nth-child(2),.mark i:nth-child(4){height:15px}.mark i:nth-child(3){height:23px}.status{font:13px var(--mono);display:flex;align-items:center;gap:9px;color:var(--muted)}.status i{width:8px;height:8px;border-radius:100%;background:#73766a}.status.live i{background:var(--lime);box-shadow:0 0 10px #d7fc7070}
+main{padding:46px 0 26px}.hero{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:29px}.hero h1{margin:0;font-size:clamp(52px,8vw,116px);line-height:.94;letter-spacing:-.087em;font-weight:820}.hero h1 span{color:var(--lime)}.hero p{max-width:335px;margin:0 2px 4px 0;color:var(--muted);line-height:1.55}
+.player{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px 17px;display:flex;align-items:center;gap:14px;margin-bottom:16px;position:relative;flex-wrap:wrap}.player.drag{border-color:var(--lime)}.play{border:0;background:var(--lime);color:#191d11;border-radius:11px;width:49px;height:49px;flex:none;font-size:21px;font-weight:850;display:grid;place-items:center}.play:hover{background:#e5ff9e}.track{min-width:120px;max-width:240px;flex:1}.track strong,.track span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.track strong{font-size:15px}.track span{font-size:13px;color:var(--muted)}.timeline{display:flex;align-items:center;gap:9px;min-width:140px;flex:1.2}.time{font:12px var(--mono);color:var(--muted)}input[type=range]{min-width:50px;width:100%;accent-color:var(--lime);height:4px;margin:0}input:disabled{opacity:.34}.sources{display:flex;gap:6px;flex-wrap:wrap}.source{color:var(--ink);background:#22241e;border:1px solid #393c32;border-radius:8px;font-weight:620;font-size:14px;padding:8px 12px}.source:hover,.source[aria-pressed=true]{background:#303625;border-color:#687646;color:var(--lime)}.feedback{color:var(--coral);font-size:14px;width:100%;margin:0}.feedback:empty{display:none}
+.dashboard{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:16px}.card{min-width:0;border:1px solid var(--line);background:var(--panel);border-radius:16px;padding:19px 20px 16px;overflow:hidden}.cardhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:15px}.card h2{font-size:19px;line-height:1.2;letter-spacing:-.028em;margin:0}.cardhead span,.scale{font:12px var(--mono);color:var(--muted)}canvas{display:block;width:100%;height:190px}.scale{display:flex;justify-content:space-between;margin-top:9px;gap:6px;white-space:nowrap}.dynamics{grid-column:1/-1}.bands{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.band{background:#151612;border:1px solid #2c2e26;border-radius:10px;padding:12px 13px 13px;color:var(--accent)}.band b{font:650 27px var(--mono);letter-spacing:-.07em}.band-top{display:flex;justify-content:space-between;align-items:center;gap:8px}.band label{color:var(--ink);font-size:14px;font-weight:650}.band small{display:block;color:var(--muted);font:12px var(--mono);margin:1px 0 10px}.meter{height:6px;border-radius:6px;background:#2c2e27;overflow:hidden}.meter i{display:block;height:100%;width:100%;transform-origin:left;transform:scaleX(0);background:var(--accent);border-radius:inherit}footer{display:flex;justify-content:space-between;gap:12px;margin-top:17px;color:var(--muted);font-size:13px}.drop-note{display:none}
+@media(max-width:1000px){.timeline{order:2;flex-basis:100%}.track{max-width:none}.sources{margin-left:auto}}
+@media(max-width:720px){.shell{width:calc(100% - 30px)}.top{min-height:60px}.brand{font-size:18px}.mark{width:31px;height:31px}.status{font-size:12px}main{padding-top:33px}.hero{display:block;margin-bottom:23px}.hero h1{font-size:clamp(46px,12.4vw,82px)}.hero p{margin:16px 0 0}.player{padding:11px;gap:10px}.sources{width:100%;margin:0}.source{flex:1;padding:7px 8px}.dashboard{grid-template-columns:1fr;gap:12px}.card{padding:15px 13px}.cardhead{margin-bottom:11px}canvas{height:154px}.bands{gap:6px}.band{padding:9px 7px}.band-top{display:block}.band b{display:block;font-size:23px}.band small{font-size:11px}.scale{font-size:10px}footer{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<header><div class="shell top">
+  <div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>PULSE</div>
+  <div class="status" id="status" role="status"><i aria-hidden="true"></i><span>Ожидание сигнала</span></div>
+</div></header>
+<main class="shell">
+  <div class="hero">
+    <h1>Звук <span>в кадре</span></h1>
+    <p>Посмотри, как музыка раскладывается на частоты и рисует звуковую волну в реальном времени.</p>
+  </div>
+  <section class="player" id="player" aria-label="Источник звука">
+    <button class="play" id="play" type="button" aria-label="Включить демо">▶</button>
+    <div class="track"><strong id="track-title">Ночной импульс</strong><span id="track-kind">Демо-трек</span></div>
+    <div class="timeline"><span class="time" id="elapsed">0:00</span><input id="seek" type="range" min="0" max="16" value="0" step=".05" aria-label="Позиция воспроизведения"><span class="time" id="duration">0:16</span></div>
+    <div class="sources" aria-label="Выбрать источник">
+      <button class="source" id="demo" type="button" aria-pressed="true">Демо</button>
+      <button class="source" id="upload" type="button" aria-pressed="false">Аудиофайл</button>
+      <button class="source" id="tab" type="button" aria-pressed="false">Звук вкладки</button>
+      <button class="source" id="mic" type="button" aria-pressed="false">Микрофон</button>
+    </div>
+    <input type="file" id="file" accept="audio/*,.mp3,.wav,.ogg,.m4a,.flac" hidden>
+    <audio id="audio" preload="metadata"></audio>
+    <p class="feedback" id="feedback" role="status"></p>
+  </section>
+  <div class="dashboard">
+    <section class="card">
+      <div class="cardhead"><h2>Спектр частот</h2><span>FFT · 4 096</span></div>
+      <canvas id="spectrum" role="img" aria-label="Уровень звука по частотам"></canvas>
+      <div class="scale" aria-hidden="true"><span>20 Гц</span><span>100 Гц</span><span>500 Гц</span><span>2 кГц</span><span>10 кГц</span><span>20 кГц</span></div>
+    </section>
+    <section class="card">
+      <div class="cardhead"><h2>Звуковая волна</h2><span id="wave-window">≈ 24 мс</span></div>
+      <canvas id="wave" role="img" aria-label="Форма звуковой волны во времени"></canvas>
+      <div class="scale" aria-hidden="true"><span id="wave-start">−24 мс</span><span>0 мс</span></div>
+    </section>
+    <section class="card dynamics">
+      <div class="cardhead"><h2>Динамика по диапазонам</h2><span>Уровень · дБ FS</span></div>
+      <div class="bands">
+        <div class="band" style="--accent:var(--lime)"><div class="band-top"><label>Низкие</label><b id="low">−∞</b></div><small>20–250 Гц</small><div class="meter" aria-hidden="true"><i></i></div></div>
+        <div class="band" style="--accent:var(--violet)"><div class="band-top"><label>Средние</label><b id="mid">−∞</b></div><small>250 Гц – 2 кГц</small><div class="meter" aria-hidden="true"><i></i></div></div>
+        <div class="band" style="--accent:var(--coral)"><div class="band-top"><label>Высокие</label><b id="high">−∞</b></div><small>2–20 кГц</small><div class="meter" aria-hidden="true"><i></i></div></div>
+      </div>
+    </section>
+  </div>
+  <footer><span>Аудио анализируется в браузере</span><span>Можно перетащить аудиофайл в плеер</span></footer>
+</main>
+<script>
+'use strict';
+const byId = id => document.getElementById(id);
+const audio = byId('audio');
+const seek = byId('seek');
+const status = byId('status');
+const play = byId('play');
+const feedback = byId('feedback');
+const track = byId('track-title');
+const kind = byId('track-kind');
+const spectrum = byId('spectrum');
+const wave = byId('wave');
+const bands = [['low',20,250],['mid',250,2000],['high',2000,20000]].map(([id,from,to]) => {
+  const value = byId(id);
+  return { value, from, to, meter:value.closest('.band').querySelector('.meter i') };
+});
+const demoDuration = 16;
+const waveSamples = 1152;
+let context, analyser, frequency, waveform, fileNode, output, demoBuffer, demoNode, stream, streamNode, fileUrl;
+let mode = 'demo', demoOffset = 0, demoStarted = 0, live = false, request = 0, lastMetrics = 0;
+const formatTime = seconds => {
+  const whole = Number.isFinite(seconds) ? Math.floor(seconds) : 0;
+  return Math.floor(whole/60) + ':' + String(whole%60).padStart(2,'0');
+};
+
+function setLive(value) {
+  live = value;
+  status.classList.toggle('live',value);
+  status.lastElementChild.textContent = value ? 'Сигнал в эфире' : 'Ожидание сигнала';
+  const capture = mode === 'tab' || mode === 'mic';
+  play.textContent = value ? (capture ? '■' : 'Ⅱ') : '▶';
+  play.setAttribute('aria-label', value ? (capture ? 'Остановить захват' : 'Пауза') : mode === 'demo' ? 'Включить демо' : 'Воспроизвести');
+}
+
+async function startContext() {
+  if (!context) {
+    const Audio = window.AudioContext || window.webkitAudioContext;
+    if (!Audio) throw new Error('В этом браузере недоступен анализ аудио.');
+    context = new Audio();
+    analyser = context.createAnalyser();
+    analyser.fftSize = 4096;
+    analyser.smoothingTimeConstant = .76;
+    frequency = new Float32Array(analyser.frequencyBinCount);
+    waveform = new Float32Array(analyser.fftSize);
+    output = context.createGain();
+    output.connect(context.destination);
+    output.connect(analyser);
+    fileNode = context.createMediaElementSource(audio);
+    fileNode.connect(output);
+    const ms = Math.round(waveSamples * 1000 / context.sampleRate);
+    byId('wave-window').textContent = '≈ ' + ms + ' мс';
+    byId('wave-start').textContent = '−' + ms + ' мс';
+  }
+  await context.resume();
+}
+
+function makeDemo() {
+  const rate = context.sampleRate;
+  const buffer = context.createBuffer(1,rate*demoDuration,rate);
+  const samples = buffer.getChannelData(0);
+  const tau = Math.PI*2;
+  const bass = [55,55,65.41,49,55,73.42,65.41,49];
+  const notes = [220,261.63,329.63,392,196,246.94,293.66,349.23];
+  let seed = 17;
+  let previousNoise = 0;
+  for (let i=0;i<samples.length;i++) {
+    const t = i/rate;
+    const beat = t%.5;
+    const eighth = t%.25;
+    const step = Math.floor(t*4);
+    const beatIndex = Math.floor(t*2);
+    seed = (Math.imul(seed,1664525)+1013904223) >>> 0;
+    const noise = (seed/2147483648)-1;
+    const highNoise = (noise-previousNoise)*.5;
+    previousNoise = noise;
+    const kick = Math.sin(tau*(51*beat+3.2*(1-Math.exp(-beat*37))))*Math.exp(-beat*14)*.68;
+    const bassPhase = tau*bass[Math.floor(step/2)%bass.length]*eighth;
+    const bassTone = (Math.sin(bassPhase)+.19*Math.sin(bassPhase*2)+.08*Math.sin(bassPhase*3))*.32*Math.exp(-eighth*8)*Math.min(eighth*135,1);
+    const leadPhase = tau*notes[(step*3+Math.floor(step/8))%notes.length]*eighth;
+    const lead = (Math.sin(leadPhase)+.32*Math.sin(leadPhase*2)+.1*Math.sin(leadPhase*4))*.17*Math.exp(-eighth*12)*Math.min(eighth*250,1);
+    const hat = highNoise*Math.exp(-eighth*65)*(step%2 ? .25 : .12);
+    const snare = beatIndex%2 ? (.29*highNoise+.1*Math.sin(tau*168*beat))*Math.exp(-beat*24) : 0;
+    samples[i] = Math.tanh(kick+bassTone+lead+hat+snare)*.85;
+  }
+  return buffer;
+}
+
+function demoPosition() {
+  return demoNode ? (demoOffset+context.currentTime-demoStarted)%demoDuration : demoOffset;
+}
+function stopDemo() {
+  if (!demoNode) return;
+  demoOffset = demoPosition();
+  demoNode.stop();
+  demoNode.disconnect();
+  demoNode = null;
+}
+function startDemo() {
+  if (demoNode) return;
+  demoBuffer ??= makeDemo();
+  demoNode = context.createBufferSource();
+  demoNode.buffer = demoBuffer;
+  demoNode.loop = true;
+  demoNode.connect(output);
+  demoStarted = context.currentTime;
+  demoNode.start(0,demoOffset%demoDuration);
+  setLive(true);
+}
+function stopStream() {
+  streamNode?.disconnect();
+  streamNode = null;
+  const previous = stream;
+  stream = null;
+  previous?.getTracks().forEach(item => item.stop());
+}
+function source(name,title,subtitle) {
+  stopDemo();
+  audio.pause();
+  stopStream();
+  if (name !== 'file' && fileUrl) {
+    audio.removeAttribute('src');
+    audio.load();
+    URL.revokeObjectURL(fileUrl);
+    fileUrl = null;
+  }
+  mode = name;
+  track.textContent = title;
+  track.title = title;
+  kind.textContent = subtitle;
+  for (const [button,sourceName] of [['demo','demo'],['upload','file'],['tab','tab'],['mic','mic']]) {
+    byId(button).setAttribute('aria-pressed',String(name === sourceName));
+  }
+  seek.disabled = name === 'tab' || name === 'mic';
+  feedback.textContent = '';
+  setLive(false);
+}
+function showError(error) {
+  feedback.textContent = error.message || 'Не удалось подключить источник звука.';
+}
+async function useDemo() {
+  const pending = ++request;
+  source('demo','Ночной импульс','Демо-трек');
+  try {
+    await startContext();
+    if (pending === request) startDemo();
+  } catch (error) {
+    if (pending === request) showError(error);
+  }
+}
+async function useFile(file) {
+  if (!file) return;
+  const pending = ++request;
+  source('file',file.name,'Локальный аудиофайл');
+  if (fileUrl) URL.revokeObjectURL(fileUrl);
+  fileUrl = URL.createObjectURL(file);
+  audio.src = fileUrl;
+  try {
+    await startContext();
+    if (pending === request) await audio.play();
+  } catch (error) {
+    if (pending === request) showError(new Error('Файл не удалось воспроизвести. Попробуй MP3, WAV или другой аудиофайл.'));
+  }
+}
+async function capture(name) {
+  const pending = ++request;
+  const devices = navigator.mediaDevices;
+  feedback.textContent = '';
+  let incoming;
+  try {
+    if (name === 'tab' && !devices?.getDisplayMedia) throw new Error('Захват звука вкладки здесь недоступен. Попробуй настольный Chrome или Edge.');
+    if (name === 'mic' && !devices?.getUserMedia) throw new Error('Микрофон недоступен в этом браузере.');
+    const ready = startContext();
+    // Request capture in the original click so the browser can show its picker.
+    const selected = name === 'tab' ? devices.getDisplayMedia({video:true,audio:true}) : devices.getUserMedia({audio:true});
+    [incoming] = await Promise.all([selected.then(value => {
+      incoming = value;
+      if (pending !== request) value.getTracks().forEach(item => item.stop());
+      return value;
+    }),ready.catch(error => error)]);
+    await ready;
+    if (pending !== request) return;
+    if (!incoming.getAudioTracks().length) throw new Error('Выбери вкладку с музыкой и включи «Поделиться звуком вкладки».');
+    source(name,name === 'tab' ? 'Звук вкладки' : 'Микрофон','Анализ в реальном времени');
+    stream = incoming;
+    streamNode = context.createMediaStreamSource(stream);
+    streamNode.connect(analyser);
+    for (const item of stream.getTracks()) item.addEventListener('ended',() => {
+      if (stream !== incoming) return;
+      stopStream();
+      setLive(false);
+    });
+    setLive(true);
+  } catch (error) {
+    incoming?.getTracks().forEach(item => item.stop());
+    if (pending !== request) return;
+    if (error.name === 'NotAllowedError' || error.name === 'AbortError') {
+      feedback.textContent = name === 'tab' ? 'Выбор вкладки отменён или браузер не дал доступ.' : 'Разреши доступ к микрофону в браузере и попробуй снова.';
+    } else showError(error);
+  }
+}
+play.addEventListener('click',async () => {
+  if (live) {
+    ++request;
+    stopDemo();
+    audio.pause();
+    stopStream();
+    setLive(false);
+    return;
+  }
+  if (mode === 'tab' || mode === 'mic') { await capture(mode); return; }
+  const pending = ++request;
+  try {
+    await startContext();
+    if (pending !== request) return;
+    if (mode === 'demo') startDemo();
+    if (mode === 'file') await audio.play();
+  } catch (error) { if (pending === request) showError(error); }
+});
+byId('demo').addEventListener('click',useDemo);
+byId('tab').addEventListener('click',() => capture('tab'));
+byId('mic').addEventListener('click',() => capture('mic'));
+byId('upload').addEventListener('click',() => byId('file').click());
+byId('file').addEventListener('change',event => {
+  useFile(event.target.files[0]);
+  event.target.value = '';
+});
+audio.addEventListener('playing',() => { if (mode === 'file' && !audio.paused) setLive(true); });
+for (const event of ['pause','ended','waiting']) audio.addEventListener(event,() => {
+  if (mode === 'file' && (audio.paused || audio.ended || audio.readyState < 3)) setLive(false);
+});
+const player = byId('player');
+player.addEventListener('dragover',event => {
+  if (!event.dataTransfer.types.includes('Files')) return;
+  event.preventDefault();
+  player.classList.add('drag');
+});
+player.addEventListener('dragleave',event => { if (!player.contains(event.relatedTarget)) player.classList.remove('drag'); });
+player.addEventListener('drop',event => {
+  event.preventDefault();
+  player.classList.remove('drag');
+  useFile(event.dataTransfer.files[0]);
+});
+seek.addEventListener('input',() => {
+  const target = Number(seek.value);
+  if (mode === 'file' && Number.isFinite(audio.duration)) audio.currentTime = target;
+  if (mode === 'demo') {
+    const playing = !!demoNode;
+    stopDemo();
+    demoOffset = target === demoDuration && playing ? 0 : target;
+    if (playing) startDemo();
+  }
+});
+function timeline() {
+  const total = mode === 'demo' ? demoDuration : mode === 'file' ? audio.duration : NaN;
+  const current = mode === 'demo' ? demoPosition() : mode === 'file' ? audio.currentTime : 0;
+  seek.disabled = !Number.isFinite(total);
+  seek.max = Number.isFinite(total) ? total : 1;
+  seek.value = current;
+  byId('elapsed').textContent = Number.isFinite(total) ? formatTime(current) : '—';
+  byId('duration').textContent = Number.isFinite(total) ? formatTime(total) : '—';
+}
+
+function plot(canvas) {
+  const w = canvas.clientWidth;
+  const h = canvas.clientHeight;
+  const ratio = Math.min(window.devicePixelRatio || 1,2);
+  const pixelWidth = Math.round(w*ratio);
+  const pixelHeight = Math.round(h*ratio);
+  if (canvas.width !== pixelWidth || canvas.height !== pixelHeight) {
+    canvas.width = pixelWidth;
+    canvas.height = pixelHeight;
+  }
+  const ctx = canvas.getContext('2d');
+  ctx.setTransform(ratio,0,0,ratio,0,0);
+  ctx.fillStyle = '#141510';
+  ctx.fillRect(0,0,w,h);
+  return {ctx,w,h};
+}
+function grid(ctx,w,h,verticals) {
+  ctx.strokeStyle = '#2a2c23';
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  for (let i=0;i<=4;i++) {
+    const y = Math.min(h-.5,Math.floor(h*i/4)+.5);
+    ctx.moveTo(0,y);
+    ctx.lineTo(w,y);
+  }
+  for (const fraction of verticals) {
+    const x = Math.min(w-.5,Math.floor(w*fraction)+.5);
+    ctx.moveTo(x,0);
+    ctx.lineTo(x,h);
+  }
+  ctx.stroke();
+}
+const logPosition = hz => Math.log10(hz/20)/3;
+const ticks = [20,100,500,2000,10000,20000].map(logPosition);
+spectrum.nextElementSibling.style.position = 'relative';
+spectrum.nextElementSibling.style.height = '1em';
+[...spectrum.nextElementSibling.children].forEach((label,i) => {
+  label.style.position = 'absolute';
+  label.style.left = (ticks[i]*100) + '%';
+  label.style.transform = 'translateX(' + (i === 0 ? 0 : i === ticks.length-1 ? -100 : -50) + '%)';
+});
+const limits = (position,count,binHz) => {
+  const from = 20*1000**(position/count);
+  const to = 20*1000**((position+1)/count);
+  const first = Math.max(1,Math.ceil(from/binHz));
+  return [first,Math.max(first,Math.ceil(to/binHz)-1)];
+};
+function spectrumFrame() {
+  const {ctx,w,h} = plot(spectrum);
+  grid(ctx,w,h,ticks);
+  const count = Math.min(112,Math.max(28,Math.floor(w/6)));
+  const slot = w/count;
+  const gap = slot > 5 ? 2 : 1;
+  const gradient = ctx.createLinearGradient(0,h,0,0);
+  gradient.addColorStop(0,'#64833b');
+  gradient.addColorStop(.53,'#a5d251');
+  gradient.addColorStop(1,'#ebff94');
+  const binHz = context ? context.sampleRate/analyser.fftSize : 1;
+  for (let i=0;i<count;i++) {
+    let strongest = -Infinity;
+    if (live) {
+      const [first,last] = limits(i,count,binHz);
+      for (let bin=first;bin<=last && bin<frequency.length;bin++) strongest = Math.max(strongest,frequency[bin]);
+    }
+    const amount = Math.max(0,Math.min(1,(strongest+100)/81));
+    const bar = 2+amount*(h-6);
+    ctx.fillStyle = amount ? gradient : '#333c26';
+    ctx.fillRect(i*slot+gap/2,h-bar,slot-gap,bar);
+    if (amount > .1) {
+      ctx.fillStyle = '#e4ff8e';
+      ctx.fillRect(i*slot+gap/2,h-bar,slot-gap,1);
+    }
+  }
+}
+function waveFrame() {
+  const {ctx,w,h} = plot(wave);
+  grid(ctx,w,h,[0,.125,.25,.375,.5,.625,.75,.875,1]);
+  ctx.strokeStyle = live ? '#c7b3ff' : '#615674';
+  ctx.lineWidth = live ? 1.75 : 1;
+  ctx.shadowColor = '#a386ff9c';
+  ctx.shadowBlur = live ? 9 : 0;
+  ctx.beginPath();
+  const steps = Math.max(1,Math.min(waveSamples-1,Math.floor(w)));
+  for (let i=0;i<=steps;i++) {
+    const x = w*i/steps;
+    const signal = live ? waveform[waveform.length-waveSamples+Math.round(i*(waveSamples-1)/steps)] : 0;
+    const y = h*(.5-.45*signal);
+    if (i === 0) ctx.moveTo(x,y);
+    else ctx.lineTo(x,y);
+  }
+  ctx.stroke();
+}
+function updateBands() {
+  const binHz = context ? context.sampleRate/analyser.fftSize : 1;
+  for (const band of bands) {
+    let energy = 0;
+    if (live) {
+      const first = Math.ceil(band.from/binHz);
+      const end = Math.min(Math.ceil(band.to/binHz),frequency.length);
+      // A Hann window folds about 8/3 times the tone's peak power across FFT bins.
+      for (let bin=first;bin<end;bin++) energy += 10**(frequency[bin]/10);
+    }
+    const level = Math.min(0,10*Math.log10(energy*8/3));
+    band.value.textContent = level < -94 ? '−∞' : String(Math.round(level)).replace('-','−');
+    band.meter.style.transform = 'scaleX(' + Math.max(0,(level+94)/94) + ')';
+  }
+}
+function frame(now) {
+  if (live) {
+    analyser.getFloatFrequencyData(frequency);
+    analyser.getFloatTimeDomainData(waveform);
+  }
+  spectrumFrame();
+  waveFrame();
+  if (now-lastMetrics > 85) {
+    updateBands();
+    timeline();
+    lastMetrics = now;
+  }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
