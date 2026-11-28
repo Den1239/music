@@ -405,6 +405,7 @@ main.shell { padding-top:clamp(25px,5.5vh,65px); }
 }
 @media(prefers-reduced-motion:reduce) { .has-signal .tv-light { box-shadow:none; } }
 </style>
+<style>.particle-row canvas.music-scene { display:block; width:100%; height:auto; aspect-ratio:1; }</style>
 </head>
 <body>
 <header><div class="shell top">
@@ -472,6 +473,18 @@ main.shell { padding-top:clamp(25px,5.5vh,65px); }
       <canvas id="particles" role="img" aria-label="Облако светящихся 3D-частиц"></canvas>
     </section>
     <h2 class="caption" id="caption-particles">3D-частицы</h2>
+  </div>
+  <div class="plot-row particle-row">
+    <section class="card particle-card" aria-labelledby="caption-galaxy">
+      <canvas class="music-scene" id="galaxy" role="img" aria-label="Спиральная галактика, пульсирующая под музыку"></canvas>
+    </section>
+    <h2 class="caption" id="caption-galaxy">Космос</h2>
+  </div>
+  <div class="plot-row particle-row">
+    <section class="card particle-card" aria-labelledby="caption-liquid">
+      <canvas class="music-scene" id="liquid" role="img" aria-label="Переливающаяся поверхность с волнами от звука"></canvas>
+    </section>
+    <h2 class="caption" id="caption-liquid">Жидкость</h2>
   </div>
   <footer><span>Звук обрабатывается на этом Mac</span></footer>
 </main>
@@ -594,6 +607,7 @@ function frame(now) {
     band.meter.style.transform = 'scaleX(' + band.intensity.toFixed(4) + ')';
   }
   particleFrame(dt);
+  paintScenes(dt);
   requestAnimationFrame(frame);
 }
 const bridge = window.webkit?.messageHandlers?.pulse;
@@ -875,6 +889,101 @@ function particleFrame(dt) {
   ctx.globalAlpha = 1;
 }
 
+const galaxyView = byId('galaxy');
+const liquidView = byId('liquid');
+const visibleScenes = new Set([galaxyView, liquidView]);
+if (typeof IntersectionObserver === 'function') {
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) visibleScenes.add(entry.target);
+      else visibleScenes.delete(entry.target);
+    }
+  });
+  observer.observe(galaxyView);
+  observer.observe(liquidView);
+}
+const stars = Array.from({length: 900}, (_, i) => {
+  const radius = Math.sqrt(nextRandom());
+  const angle = i % 3 * Math.PI * 2 / 3 + radius * 4.8 + (nextRandom() - .5) * .75;
+  return {radius, angle, height:(nextRandom()-.5)*.15, light:nextRandom(), fieldX:nextRandom(), fieldY:nextRandom()};
+});
+let orbit = 0;
+let currentPhase = 0;
+function drawGalaxy(bass, treble) {
+  const {ctx,w,h} = plot(galaxyView);
+  if (!w || !h) return;
+  ctx.fillStyle = '#090911';
+  ctx.fillRect(0,0,w,h);
+  ctx.save();
+  ctx.translate(w*.5,h*.5);
+  ctx.rotate(-.33);
+  ctx.scale(1,.57);
+  const glowRadius = w*(.37+.07*bass);
+  const glow = ctx.createRadialGradient(0,0,0,0,0,glowRadius);
+  glow.addColorStop(0,'#fff0c9');
+  glow.addColorStop(.045,'#ffa990');
+  glow.addColorStop(.16,'#8e506f');
+  glow.addColorStop(.5,'#352045');
+  glow.addColorStop(1,'rgba(24,13,40,0)');
+  ctx.fillStyle = glow;
+  ctx.fillRect(-glowRadius,-glowRadius,glowRadius*2,glowRadius*2);
+  ctx.restore();
+  for (const star of stars) {
+    if (star.light < .14) {
+      ctx.fillStyle = '#716f85';
+      ctx.fillRect(star.fieldX*w,star.fieldY*h,1,1);
+      continue;
+    }
+    const r = star.radius*w*(.416+bass*.035);
+    const theta = star.angle+orbit;
+    const x = r*Math.cos(theta);
+    const y = r*(.54*Math.sin(theta)+star.height);
+    const size = (.55 + star.light*1.25 + treble*star.light)*w/610;
+    ctx.fillStyle = star.light>.85?'#ffe5ce':star.light>.6?'#edabc7':'#9a88d5';
+    ctx.fillRect(w*.5+.946*x+.324*y,h*.5-.324*x+.946*y,size,size);
+  }
+}
+function drawLiquid(bass, mid, treble) {
+  const {ctx,w,h} = plot(liquidView);
+  if (!w || !h) return;
+  const backdrop = ctx.createLinearGradient(0,0,0,h);
+  backdrop.addColorStop(0,'#100e1a');
+  backdrop.addColorStop(1,'#32273e');
+  ctx.fillStyle = backdrop;
+  ctx.fillRect(0,0,w,h);
+  for (let row=0; row<=70; row++) {
+    const depth = row/70;
+    const light = 0.5 + 0.5*Math.cos(depth*34 + 1.7*Math.sin(depth*9+currentPhase*.6) + currentPhase);
+    const shade = 12 + 62*Math.pow(light,4) + 7*depth;
+    ctx.fillStyle = 'hsl('+(257+depth*63+12*light)+' 32% '+shade+'%)';
+    ctx.beginPath();
+    for (let col=0;col<=84;col++) {
+      const u = col/84;
+      const swell = Math.sin(7*u+3*depth+currentPhase)*(.063+.094*bass);
+      const fold = Math.sin(12*u-6*depth-currentPhase*.75)*(.024+.042*mid);
+      const ripple = Math.sin(24*u+15*depth+currentPhase*1.4)*(.006+.019*treble);
+      const y = h*(.23+.83*depth+(swell+fold+ripple)*(.65+.35*depth));
+      if (col===0) ctx.moveTo(0,y);
+      else ctx.lineTo(w*u,y);
+    }
+    ctx.lineTo(w,h);
+    ctx.lineTo(0,h);
+    ctx.closePath();
+    ctx.fill();
+  }
+}
+function paintScenes(dt) {
+  const [bass, mid, treble] = bands.map(band => band.intensity);
+  const step = dt*(reduceMotion?.matches ? .2 : 1);
+  if (visibleScenes.has(galaxyView)) {
+    orbit += step*(.045+.31*bass);
+    drawGalaxy(bass,treble);
+  }
+  if (visibleScenes.has(liquidView)) {
+    currentPhase += step*(.32+.95*mid);
+    drawLiquid(bass,mid,treble);
+  }
+}
 requestAnimationFrame(frame);
 </script>
 </body>
