@@ -310,6 +310,104 @@ main.shell { width: min(1010px, calc(100% - 56px)); }
   .eq-handle { width:23px; height:23px; }
 }
 </style>
+<style id="pulse-tv">
+main.shell { padding-top:clamp(25px,5.5vh,65px); }
+.hero { margin-bottom:clamp(16px,3.2vh,35px); }
+.dashboard { gap:clamp(10px,1.7vw,17px); }
+.equalizer { margin-top:clamp(12px,1.9vw,19px); }
+.particle-row { margin-top:clamp(13px,2vw,21px); }
+.tv-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(12px,2.6vw,27px); align-items:stretch; }
+.tv-row { display:grid; grid-template-columns:minmax(0,1fr) clamp(74px,10vw,105px); gap:clamp(8px,1.6vw,17px); align-items:center; min-width:0; }
+.tv-row .caption { font-size:clamp(12px,1.62vw,18px); }
+.tv-row .caption small { font-size:clamp(10px,1.1vw,12px); }
+.tv {
+  --case-top:#534253;
+  --case-mid:#322639;
+  --case-base:#241b2d;
+  --case-rim:#80667d;
+  --screen-glow:#51314a;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) clamp(18px,4.3vw,34px);
+  gap:clamp(5px,1vw,10px);
+  min-width:0;
+  padding:clamp(7px,1.4vw,14px);
+  border:1px solid var(--case-rim);
+  border-bottom-color:#302237;
+  border-radius:clamp(13px,2.5vw,24px);
+  background:linear-gradient(141deg,var(--case-top),var(--case-mid) 41%,var(--case-base) 100%);
+  box-shadow:inset 0 1px 1px #f1d0eb2a,inset 0 -2px 5px #0d09135c,0 10px 20px #09051065;
+}
+.tv-wave {
+  --case-top:#4a455d;
+  --case-mid:#2e2941;
+  --case-base:#211c32;
+  --case-rim:#77708e;
+  --screen-glow:#382e52;
+}
+.tv-screen {
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  min-width:0;
+  border:3px solid #110e1b;
+  border-radius:22% 22% 19% 19% / 10% 10% 9% 9%;
+  background:#14111d;
+  box-shadow:0 1px 1px #efe0fd31,0 -1px 3px #07050bcc;
+}
+.tv-screen canvas {
+  width:100%;
+  height:auto;
+  aspect-ratio:1.52;
+  border-radius:0;
+}
+.tv-screen::after {
+  content:"";
+  position:absolute;
+  z-index:1;
+  inset:0;
+  pointer-events:none;
+  background:
+    linear-gradient(129deg,#ecddf21c,transparent 35%),
+    repeating-linear-gradient(0deg,#08051036 0 1px,transparent 1px 4px);
+  box-shadow:inset 0 0 23px 4px var(--screen-glow),inset 0 0 11px 2px #09060f;
+}
+.tv-panel {
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  gap:clamp(6px,1vw,11px);
+  margin:4px 0;
+  border:1px solid #ba9fbd26;
+  border-radius:6px;
+  background:linear-gradient(90deg,#0c081526,#d8bded1b 50%,#0c081533);
+}
+.tv-speaker {
+  width:70%;
+  height:38%;
+  border-radius:3px;
+  background:repeating-linear-gradient(0deg,#171221 0 2px,#a681ab35 2px 3px,transparent 3px 5px);
+  box-shadow:inset 0 0 3px #0a07129c;
+}
+.tv-dial {
+  width:56%;
+  aspect-ratio:1;
+  border-radius:50%;
+  border:1px solid #b39eb064;
+  background:conic-gradient(from 110deg,#241b2a,#877489,#382b40,#241b2a);
+  box-shadow:0 1px 4px #0a0612ad,inset 0 0 2px #edd9f04b;
+}
+.tv-light { width:5px; height:5px; border-radius:50%; background:#705866; }
+.has-signal .tv-light { background:#ffc3ac; box-shadow:0 0 7px #ffa38b95; }
+@media(max-width:650px) {
+  .tv-row { grid-template-columns:minmax(0,1fr); gap:8px; align-content:start; }
+  .tv-row .caption small { margin-top:3px; }
+  .tv-panel { margin:2px 0; }
+  .tv-screen { border-width:2px; }
+}
+@media(prefers-reduced-motion:reduce) { .has-signal .tv-light { box-shadow:none; } }
+</style>
 </head>
 <body>
 <header><div class="shell top">
@@ -326,21 +424,35 @@ main.shell { width: min(1010px, calc(100% - 56px)); }
   <p class="capture-hint" id="capture-hint">При первом запуске разреши PULSE доступ к системному аудио macOS. Если звук уже играет, а графики стоят, проверь разрешение в настройках конфиденциальности и нажми «Переподключить» в PULSE.</p>
 </section>
   <div class="dashboard">
-    <div class="plot-row">
-    <section class="card">
-      <div class="cardhead"><h2>Спектр частот</h2><span>FFT · 4 096</span></div>
-      <canvas id="spectrum" role="img" aria-label="Уровень звука по частотам"></canvas>
+    <div class="tv-pair">
+      <div class="tv-row">
+        <section class="tv tv-spectrum" aria-labelledby="caption-spectrum">
+          <div class="tv-screen">
+            <canvas id="spectrum" role="img" aria-label="Уровень звука по частотам"></canvas>
       <div class="scale" aria-hidden="true"><span>20 Гц</span><span>100 Гц</span><span>500 Гц</span><span>2 кГц</span><span>10 кГц</span><span>20 кГц</span></div>
-    </section>
-      <h2 class="caption" id="caption-spectrum">Спектр частот<small>20 Гц – 20 кГц</small></h2>
-    </div>
-    <div class="plot-row">
-    <section class="card">
-      <div class="cardhead"><h2>Звуковая волна</h2><span id="wave-window">≈ 24 мс</span></div>
-      <canvas id="wave" role="img" aria-label="Форма звуковой волны во времени"></canvas>
+          </div>
+          <div class="tv-panel" aria-hidden="true">
+            <span class="tv-dial"></span>
+            <span class="tv-speaker"></span>
+            <span class="tv-light"></span>
+          </div>
+        </section>
+        <h2 class="caption" id="caption-spectrum">Спектр частот<small>20 Гц – 20 кГц</small></h2>
+      </div>
+      <div class="tv-row">
+        <section class="tv tv-wave" aria-labelledby="caption-wave">
+          <div class="tv-screen">
+            <canvas id="wave" role="img" aria-label="Форма звуковой волны во времени"></canvas>
       <div class="scale" aria-hidden="true"><span id="wave-start">−24 мс</span><span>0 мс</span></div>
-    </section>
-      <h2 class="caption" id="caption-wave">Звуковая волна<small>Форма сигнала</small></h2>
+          </div>
+          <div class="tv-panel" aria-hidden="true">
+            <span class="tv-dial"></span>
+            <span class="tv-speaker"></span>
+            <span class="tv-light"></span>
+          </div>
+        </section>
+        <h2 class="caption" id="caption-wave">Звуковая волна<small id="wave-window">≈ 24 мс</small></h2>
+      </div>
     </div>
     <div class="plot-row">
     <section class="card dynamics">
@@ -486,6 +598,7 @@ function frame(now) {
   const message = audible ? 'Сигнал в эфире' : connection;
   if (status.lastElementChild.textContent !== message) {
     status.classList.toggle('live',audible);
+    document.body.classList.toggle('has-signal',audible);
     status.lastElementChild.textContent = message;
   }
   const dt = Math.min(.05, Math.max(.001,(now-lastPaint)/1000));
