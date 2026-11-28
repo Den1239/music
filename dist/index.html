@@ -253,7 +253,7 @@ INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
 DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.-->
-<style id="pulse-eq">
+<style id="pulse-chart-layout">
 main.shell { width: min(1010px, calc(100% - 56px)); }
 .dashboard { grid-template-columns: minmax(0,1fr); gap: clamp(13px,2vw,20px); }
 .plot-row { display:grid; grid-template-columns:minmax(0,1fr) minmax(108px,25%); align-items:center; gap:clamp(11px,3vw,38px); min-width:0; }
@@ -278,28 +278,6 @@ main.shell { width: min(1010px, calc(100% - 56px)); }
 .band-caption { display:grid; gap:12px; color:rgba(247,231,245,.61); font:470 clamp(11px,1.6vw,15px)/1.1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
 .band-caption span { min-height:9px; display:flex; align-items:center; gap:6px; }
 .band-caption i { width:5px; height:5px; border-radius:50%; background:var(--accent); flex:none; }
-.equalizer { margin-top:clamp(20px,4vw,42px); padding:clamp(14px,2.5vw,24px); }
-.eq-head { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px; }
-.eq-head h2 { color:#e9dcec; font:550 clamp(16px,2vw,20px)/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; letter-spacing:-.02em; }
-.eq-actions { display:flex; gap:7px; }
-.eq-button {
-  background:#1f1a28; border:1px solid #3b3044; border-radius:7px; color:#e3cfe3;
-  padding:6px 10px; font:500 13px/1.25 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-}
-.eq-button:hover { border-color:#aa729e; }
-.eq-button[aria-pressed=true] { color:#19121c; background:#f0bbd5; border-color:#f0bbd5; }
-.eq-surface { position:relative; min-width:0; border:1px solid #362b40; border-radius:8px; overflow:hidden; }
-#eq-canvas { height:clamp(205px,34vw,322px); border-radius:0; }
-.eq-handle {
-  appearance:none; position:absolute; z-index:1; width:26px; height:26px; margin:0; transform:translate(-50%,-50%);
-  border:1px solid #efbedb; border-radius:50%; background:#211629; color:#f5d0e9; touch-action:none;
-  cursor:grab; padding:0; font:560 12px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-}
-.eq-handle:hover,.eq-handle[data-selected=true] { background:#e8a5cc; color:#211629; box-shadow:0 0 16px #ed9fca66; }
-.eq-handle:active { cursor:grabbing; }
-.eq-meta { display:flex; color:#b8a4bf; justify-content:space-between; gap:9px; flex-wrap:wrap; font:450 12px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; margin-top:9px; }
-.eq-meta a { color:#efbbdc; }
-.eq-status[data-mode=active] { color:#f0bbd5; }
 .particle-row { margin-top:clamp(18px,3vw,30px); }
 .particle-row .particle-card { width:min(100%,530px); margin:0 auto; }
 .particle-row #particles { height:auto; }
@@ -307,16 +285,27 @@ main.shell { width: min(1010px, calc(100% - 56px)); }
   main.shell { width:calc(100% - 24px); }
   .plot-row { grid-template-columns:minmax(0,1fr) 95px; }
   .band-caption { gap:12px; }
-  .eq-handle { width:23px; height:23px; }
 }
 </style>
 <style id="pulse-tv">
 main.shell { padding-top:clamp(25px,5.5vh,65px); }
-.hero { margin-bottom:clamp(16px,3.2vh,35px); }
+.hero { margin-bottom:clamp(27px,5.3vh,54px); }
 .dashboard { gap:clamp(10px,1.7vw,17px); }
-.equalizer { margin-top:clamp(12px,1.9vw,19px); }
-.particle-row { margin-top:clamp(13px,2vw,21px); }
-.tv-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(12px,2.6vw,27px); align-items:stretch; }
+.particle-row {
+  margin-top:clamp(18px,2.3vw,26px);
+  grid-template-columns:minmax(0,1fr) minmax(0,610px) minmax(0,1fr);
+  column-gap:clamp(12px,2.1vw,24px);
+}
+.particle-row .particle-card { grid-column:2; width:100%; }
+.particle-row .caption { grid-column:3; }
+.tv-pair {
+  display:grid;
+  width:min(1395px,calc(100vw - 56px));
+  justify-self:center;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:clamp(12px,2.6vw,27px);
+  align-items:stretch;
+}
 .tv-row { display:grid; grid-template-columns:minmax(0,1fr) clamp(74px,10vw,105px); gap:clamp(8px,1.6vw,17px); align-items:center; min-width:0; }
 .tv-row .caption { font-size:clamp(12px,1.62vw,18px); }
 .tv-row .caption small { font-size:clamp(10px,1.1vw,12px); }
@@ -327,10 +316,10 @@ main.shell { padding-top:clamp(25px,5.5vh,65px); }
   --case-rim:#80667d;
   --screen-glow:#51314a;
   display:grid;
-  grid-template-columns:minmax(0,1fr) clamp(18px,4.3vw,34px);
+  grid-template-columns:minmax(0,1fr) clamp(18px,4.3vw,44px);
   gap:clamp(5px,1vw,10px);
   min-width:0;
-  padding:clamp(7px,1.4vw,14px);
+  padding:clamp(7px,1.4vw,17px);
   border:1px solid var(--case-rim);
   border-bottom-color:#302237;
   border-radius:clamp(13px,2.5vw,24px);
@@ -400,8 +389,16 @@ main.shell { padding-top:clamp(25px,5.5vh,65px); }
 }
 .tv-light { width:5px; height:5px; border-radius:50%; background:#705866; }
 .has-signal .tv-light { background:#ffc3ac; box-shadow:0 0 7px #ffa38b95; }
-@media(max-width:650px) {
+@media(max-width:1220px) {
   .tv-row { grid-template-columns:minmax(0,1fr); gap:8px; align-content:start; }
+}
+@media(max-width:860px) {
+  .particle-row { grid-template-columns:minmax(0,1fr); row-gap:9px; }
+  .particle-row .particle-card { grid-column:1; width:min(100%,610px); }
+  .particle-row .caption { grid-column:1; text-align:center; }
+}
+@media(max-width:650px) {
+  .tv-pair { width:100%; }
   .tv-row .caption small { margin-top:3px; }
   .tv-panel { margin:2px 0; }
   .tv-screen { border-width:2px; }
@@ -470,23 +467,6 @@ main.shell { padding-top:clamp(25px,5.5vh,65px); }
       </div>
     </div>
   </div>
-  <section class="card equalizer" id="equalizer" aria-labelledby="eq-title">
-    <div class="eq-head">
-      <h2 id="eq-title">Эквалайзер</h2>
-      <div class="eq-actions">
-        <button class="eq-button" id="eq-reset" type="button">Сбросить</button>
-        <button class="eq-button" id="eq-toggle" type="button" aria-pressed="false">Включить</button>
-      </div>
-    </div>
-    <div class="eq-surface" id="eq-surface">
-      <canvas id="eq-canvas" role="img" aria-label="Кривая эквалайзера. По горизонтали частота, по вертикали усиление."></canvas>
-    </div>
-    <div class="eq-meta">
-      <span id="eq-readout"></span>
-      <span class="eq-status" id="eq-status" role="status">Обход включён</span>
-      <a id="eq-local-link" href="http://127.0.0.1:47321/#equalizer" hidden>Открыть управление звуком на этом Mac</a>
-    </div>
-  </section>
   <div class="plot-row particle-row">
     <section class="card particle-card" aria-labelledby="caption-particles">
       <canvas id="particles" role="img" aria-label="Облако светящихся 3D-частиц"></canvas>
@@ -614,7 +594,6 @@ function frame(now) {
     band.meter.style.transform = 'scaleX(' + band.intensity.toFixed(4) + ')';
   }
   particleFrame(dt);
-  paintEQ();
   requestAnimationFrame(frame);
 }
 const bridge = window.webkit?.messageHandlers?.pulse;
@@ -639,7 +618,6 @@ async function pollFrame() {
     if (response.status !== 204) {
       const packet = await response.json();
       if (packet.state !== connection) pulseStatus(packet.state);
-      acceptEQ(packet.eq);
       if (packet.samples && packet.sequence !== lastSequence) {
         lastSequence = packet.sequence;
         pulseSamples(packet.samples, packet.sampleRate);
@@ -647,7 +625,6 @@ async function pollFrame() {
     }
   } catch {
     if (performance.now()-lastSuccess > 500) pulseStatus('Нет связи с PULSE. Открой приложение и проверь разрешения.');
-    if (onThisMac) setEQStatus('offline');
     delay = 1800;
   } finally {
     polling = false;
@@ -897,225 +874,6 @@ function particleFrame(dt) {
   }
   ctx.globalAlpha = 1;
 }
-
-const EQ = {
-  enabled: false,
-  bands: [70,180,600,2200,7500].map(frequency => ({frequency,gain:0,q:1.1})),
-};
-const eqCanvas = byId('eq-canvas');
-const eqSurface = byId('eq-surface');
-const eqToggle = byId('eq-toggle');
-const eqReset = byId('eq-reset');
-const eqStatus = byId('eq-status');
-const eqReadout = byId('eq-readout');
-const eqLow = 25;
-const eqHigh = 18000;
-const eqMin = -15;
-const eqMax = 12;
-let eqSelected = 0;
-let eqDirty = true;
-let eqSynced = false;
-let eqWriting = false;
-let eqPending = false;
-let eqTimer;
-let eqLastEdit = -Infinity;
-let eqBox;
-
-const handles = EQ.bands.map((_,i) => {
-  const handle = document.createElement('button');
-  handle.className = 'eq-handle';
-  handle.type = 'button';
-  handle.textContent = i+1;
-  handle.disabled = !onThisMac;
-  eqSurface.append(handle);
-  const select = () => { eqSelected = i; showEQ(); };
-  handle.addEventListener('focus',select);
-  handle.addEventListener('pointerdown',event => {
-    if (event.button !== 0) return;
-    select();
-    handle.setPointerCapture(event.pointerId);
-  });
-  handle.addEventListener('pointermove',event => {
-    if (!handle.hasPointerCapture(event.pointerId) || !eqBox) return;
-    const box = eqCanvas.getBoundingClientRect();
-    EQ.bands[i].frequency = Math.round(eqLow*(eqHigh/eqLow)**clamp((event.clientX-box.left-eqBox.left)/eqBox.width,0,1));
-    EQ.bands[i].gain = Math.round((eqMax-clamp((event.clientY-box.top-eqBox.top)/eqBox.height,0,1)*(eqMax-eqMin))*10)/10;
-    if (!EQ.enabled) { EQ.enabled = true; setEQStatus('starting'); }
-    queueEQ();
-  });
-  handle.addEventListener('keydown',event => {
-    const band = EQ.bands[i];
-    const step = event.shiftKey ? 2 : .5;
-    if (event.key === 'ArrowLeft') band.frequency = Math.round(clamp(band.frequency/1.09,eqLow,eqHigh));
-    else if (event.key === 'ArrowRight') band.frequency = Math.round(clamp(band.frequency*1.09,eqLow,eqHigh));
-    else if (event.key === 'ArrowUp') band.gain = clamp(band.gain+step,eqMin,eqMax);
-    else if (event.key === 'ArrowDown') band.gain = clamp(band.gain-step,eqMin,eqMax);
-    else return;
-    event.preventDefault();
-    if (!EQ.enabled) { EQ.enabled = true; setEQStatus('starting'); }
-    queueEQ();
-  });
-  return handle;
-});
-
-function clamp(value,min,max) { return Math.max(min,Math.min(max,value)); }
-function eqCoordinate(hz) { return Math.log(hz/eqLow)/Math.log(eqHigh/eqLow); }
-
-function responseAt(hz,rate) {
-  const w = Math.min(Math.PI*.99,2*Math.PI*hz/rate);
-  const c1 = Math.cos(w), s1 = Math.sin(w), c2 = Math.cos(2*w), s2 = Math.sin(2*w);
-  let result = 0;
-  for (const band of EQ.bands) {
-    if (Math.abs(band.gain)<.01) continue;
-    const tone = 2*Math.PI*Math.min(band.frequency,rate*.45)/rate;
-    const alpha = Math.sin(tone)/(2*band.q);
-    const a = 10**(band.gain/40);
-    const k = -2*Math.cos(tone);
-    const b2 = 1-alpha*a, a2 = 1-alpha/a;
-    const numerator = Math.hypot(1+alpha*a+k*c1+b2*c2,k*s1+b2*s2);
-    const denominator = Math.hypot(1+alpha/a+k*c1+a2*c2,k*s1+a2*s2);
-    result += 20*Math.log10(numerator/denominator);
-  }
-  return result;
-}
-
-function showEQ() {
-  eqDirty = true;
-  eqToggle.setAttribute('aria-pressed',String(EQ.enabled));
-  eqToggle.textContent = EQ.enabled ? 'Выключить' : 'Включить';
-  const selected = EQ.bands[eqSelected];
-  eqReadout.textContent = selected.frequency+' Гц · '+(selected.gain>0?'+':'')+selected.gain.toFixed(1)+' дБ';
-  handles.forEach((handle,i) => {
-    const band = EQ.bands[i];
-    handle.dataset.selected = String(i === eqSelected);
-    handle.setAttribute('aria-label','Полоса '+(i+1)+', '+band.frequency+' Гц, '+band.gain.toFixed(1)+' дБ');
-  });
-}
-
-function paintEQ() {
-  const w = eqCanvas.clientWidth, h = eqCanvas.clientHeight;
-  if (w<2 || h<2) return;
-  const ratio = Math.min(window.devicePixelRatio || 1,2);
-  if (!eqDirty && eqCanvas.width === Math.round(w*ratio) && eqCanvas.height === Math.round(h*ratio)) return;
-  eqDirty = false;
-  const {ctx} = plot(eqCanvas);
-  const left = 37, top = 15;
-  const width = w-left-18, height = h-top-28;
-  eqBox = {left,top,width,height};
-  const x = hz => left+eqCoordinate(hz)*width;
-  const y = db => top+(eqMax-db)/(eqMax-eqMin)*height;
-  ctx.font = '11px system-ui, sans-serif';
-  ctx.lineWidth = 1;
-  for (const db of [12,6,0,-6,-12]) {
-    ctx.strokeStyle = db===0 ? '#58465e' : '#2e2436';
-    ctx.beginPath();
-    ctx.moveTo(left,y(db)); ctx.lineTo(left+width,y(db)); ctx.stroke();
-    ctx.fillStyle = '#ad96b4';
-    ctx.textAlign = 'right';
-    ctx.fillText((db>0?'+':'')+db,left-7,y(db)+4);
-  }
-  for (const hz of [30,60,100,250,500,1000,2500,5000,10000]) {
-    ctx.strokeStyle = '#2e2436';
-    ctx.beginPath();
-    ctx.moveTo(x(hz),top); ctx.lineTo(x(hz),top+height); ctx.stroke();
-    if (w>380 || [30,100,500,2500,10000].includes(hz)) {
-      ctx.fillStyle = '#ad96b4';
-      ctx.textAlign = 'center';
-      ctx.fillText(hz>=1000 ? (hz/1000)+'к' : String(hz),x(hz),h-8);
-    }
-  }
-  const curve = [];
-  for (let i=0; i<=164; i++) {
-    const position = i/164;
-    curve.push([left+position*width,y(clamp(responseAt(eqLow*(eqHigh/eqLow)**position,context.sampleRate),eqMin,eqMax))]);
-  }
-  const glow = ctx.createLinearGradient(0,top,0,h);
-  glow.addColorStop(0,'#f19aca48');
-  glow.addColorStop(1,'#f19aca00');
-  ctx.beginPath();
-  ctx.moveTo(left,y(0));
-  for (const [px,py] of curve) ctx.lineTo(px,py);
-  ctx.lineTo(left+width,y(0));
-  ctx.closePath();
-  ctx.fillStyle = glow;
-  ctx.fill();
-  ctx.beginPath();
-  curve.forEach(([px,py],i) => i===0 ? ctx.moveTo(px,py) : ctx.lineTo(px,py));
-  ctx.strokeStyle = '#f0b5d8';
-  ctx.lineWidth = 1.65;
-  ctx.stroke();
-  handles.forEach((handle,i) => {
-    handle.style.left = x(EQ.bands[i].frequency)+'px';
-    handle.style.top = y(EQ.bands[i].gain)+'px';
-  });
-}
-
-function setEQStatus(mode) {
-  eqStatus.dataset.mode = mode;
-  eqStatus.textContent = {bypass:'Обход включён',starting:'Подключение к аудиовыходу…',active:'Активен · системный звук',
-    error:'Аудиовыход недоступен · исходный звук восстановлен',offline:'Связь с локальным PULSE потеряна'}[mode] || '';
-}
-
-function acceptEQ(packet) {
-  if (!onThisMac || !packet?.settings) return;
-  if (packet.state === 'error' && !eqWriting && !eqPending) {
-    EQ.enabled = false;
-    setEQStatus('error');
-    showEQ();
-    return;
-  }
-  setEQStatus(packet.state);
-  if (!eqSynced || (!eqWriting && !eqPending && performance.now()-eqLastEdit>400)) {
-    if (JSON.stringify(EQ) !== JSON.stringify(packet.settings)) {
-      EQ.enabled = packet.settings.enabled;
-      EQ.bands = packet.settings.bands;
-      showEQ();
-    }
-    eqSynced = true;
-  }
-}
-
-function queueEQ(immediate = false) {
-  eqLastEdit = performance.now();
-  eqPending = true;
-  showEQ();
-  if (immediate) { clearTimeout(eqTimer); eqTimer = undefined; }
-  if (eqTimer === undefined && !eqWriting) {
-    eqTimer = setTimeout(sendEQ,immediate?0:30);
-  }
-}
-async function sendEQ() {
-  eqTimer = undefined;
-  if (eqWriting || !eqPending) return;
-  eqWriting = true;
-  eqPending = false;
-  try {
-    const response = await fetch('/eq',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(EQ),signal:AbortSignal.timeout(3500)});
-    if (!response.ok) throw new Error('EQ update failed');
-  } catch {
-    setEQStatus('offline');
-  } finally {
-    eqWriting = false;
-    if (eqPending && eqTimer === undefined) eqTimer = setTimeout(sendEQ,25);
-  }
-}
-
-eqToggle.addEventListener('click',() => {
-  EQ.enabled = !EQ.enabled;
-  setEQStatus(EQ.enabled?'starting':'bypass');
-  queueEQ(true);
-});
-eqReset.addEventListener('click',() => {
-  EQ.bands = [70,180,600,2200,7500].map(frequency=>({frequency,gain:0,q:1.1}));
-  queueEQ(true);
-});
-if (!onThisMac) {
-  eqToggle.disabled = true;
-  eqReset.disabled = true;
-  eqStatus.hidden = true;
-  byId('eq-local-link').hidden = false;
-}
-showEQ();
 
 requestAnimationFrame(frame);
 </script>
