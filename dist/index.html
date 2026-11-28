@@ -11,7 +11,7 @@
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,sans-serif}button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible{outline:2px solid var(--lime);outline-offset:4px}.shell{width:min(1440px,calc(100% - 80px));margin:auto}
 header{border-bottom:1px solid var(--line)}.top{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:14px}.brand{display:flex;align-items:center;gap:12px;font-size:21px;font-weight:900;letter-spacing:.13em}.mark{width:36px;height:36px;border-radius:9px;background:var(--lime);display:flex;align-items:center;justify-content:center;gap:3px}.mark i{display:block;width:3px;border-radius:3px;background:#202616}.mark i:nth-child(1),.mark i:nth-child(5){height:8px}.mark i:nth-child(2),.mark i:nth-child(4){height:15px}.mark i:nth-child(3){height:23px}.status{font:13px var(--mono);display:flex;align-items:center;gap:9px;color:var(--muted)}.status i{width:8px;height:8px;border-radius:100%;background:#73766a}.status.live i{background:var(--lime);box-shadow:0 0 10px #d7fc7070}
 main{padding:46px 0 26px}.hero{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:29px}.hero h1{margin:0;font-size:clamp(52px,8vw,116px);line-height:.94;letter-spacing:-.087em;font-weight:820}.hero h1 span{color:var(--lime)}.hero p{max-width:335px;margin:0 2px 4px 0;color:var(--muted);line-height:1.55}
-.player{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px 17px;display:flex;align-items:center;gap:14px;margin-bottom:16px;position:relative;flex-wrap:wrap}.player.drag{border-color:var(--lime)}.play{border:0;background:var(--lime);color:#191d11;border-radius:11px;width:49px;height:49px;flex:none;font-size:21px;font-weight:850;display:grid;place-items:center}.play:hover{background:#e5ff9e}.track{min-width:120px;max-width:240px;flex:1}.track strong,.track span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.track strong{font-size:15px}.track span{font-size:13px;color:var(--muted)}.timeline{display:flex;align-items:center;gap:9px;min-width:140px;flex:1.2}.time{font:12px var(--mono);color:var(--muted)}input[type=range]{min-width:50px;width:100%;accent-color:var(--lime);height:4px;margin:0}input:disabled{opacity:.34}.sources{display:flex;gap:6px;flex-wrap:wrap}.source{color:var(--ink);background:#22241e;border:1px solid #393c32;border-radius:8px;font-weight:620;font-size:14px;padding:8px 12px}.source:hover,.source[aria-pressed=true]{background:#303625;border-color:#687646;color:var(--lime)}.feedback{color:var(--coral);font-size:14px;width:100%;margin:0}.feedback:empty{display:none}
+.player{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px 17px;display:flex;align-items:center;gap:14px;margin-bottom:16px;position:relative;flex-wrap:wrap}.player.drag{border-color:var(--lime)}.play{border:0;background:var(--lime);color:#191d11;border-radius:11px;width:49px;height:49px;flex:none;font-size:21px;font-weight:850;display:grid;place-items:center}.play:hover{background:#e5ff9e}.track{min-width:120px;max-width:240px;flex:1}.track strong,.track span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.track strong{font-size:15px}.track span{font-size:13px;color:var(--muted)}.timeline{display:flex;align-items:center;gap:9px;min-width:140px;flex:1.2}.time{font:12px var(--mono);color:var(--muted)}input[type=range]{min-width:50px;width:100%;accent-color:var(--lime);height:4px;margin:0}input:disabled{opacity:.34}.sources{display:flex;gap:6px;flex-wrap:wrap}.source{color:var(--ink);background:#22241e;border:1px solid #393c32;border-radius:8px;font-weight:620;font-size:14px;padding:8px 12px}.source.primary{background:var(--lime);color:#191d11;border-color:var(--lime)}.source.primary:hover{background:#e5ff9e}.source[aria-busy=true]{opacity:.65;cursor:wait}.source:not(.primary):hover,.source:not(.primary)[aria-pressed=true]{background:#303625;border-color:#687646;color:var(--lime)}.feedback{color:var(--coral);font-size:14px;width:100%;margin:0}.feedback:empty{display:none}.capture-hint{flex-basis:100%;margin:0;color:var(--muted);font-size:14px}.capture-hint strong{color:var(--ink);font-weight:650}
 .dashboard{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:16px}.card{min-width:0;border:1px solid var(--line);background:var(--panel);border-radius:16px;padding:19px 20px 16px;overflow:hidden}.cardhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:15px}.card h2{font-size:19px;line-height:1.2;letter-spacing:-.028em;margin:0}.cardhead span,.scale{font:12px var(--mono);color:var(--muted)}canvas{display:block;width:100%;height:190px}.scale{display:flex;justify-content:space-between;margin-top:9px;gap:6px;white-space:nowrap}.dynamics{grid-column:1/-1}.bands{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.band{background:#151612;border:1px solid #2c2e26;border-radius:10px;padding:12px 13px 13px;color:var(--accent)}.band b{font:650 27px var(--mono);letter-spacing:-.07em}.band-top{display:flex;justify-content:space-between;align-items:center;gap:8px}.band label{color:var(--ink);font-size:14px;font-weight:650}.band small{display:block;color:var(--muted);font:12px var(--mono);margin:1px 0 10px}.meter{height:6px;border-radius:6px;background:#2c2e27;overflow:hidden}.meter i{display:block;height:100%;width:100%;transform-origin:left;transform:scaleX(0);background:var(--accent);border-radius:inherit}footer{display:flex;justify-content:space-between;gap:12px;margin-top:17px;color:var(--muted);font-size:13px}.drop-note{display:none}
 @media(max-width:1000px){.timeline{order:2;flex-basis:100%}.track{max-width:none}.sources{margin-left:auto}}
 @media(max-width:720px){.shell{width:calc(100% - 30px)}.top{min-height:60px}.brand{font-size:18px}.mark{width:31px;height:31px}.status{font-size:12px}main{padding-top:33px}.hero{display:block;margin-bottom:23px}.hero h1{font-size:clamp(46px,12.4vw,82px)}.hero p{margin:16px 0 0}.player{padding:11px;gap:10px}.sources{width:100%;margin:0}.source{flex:1;padding:7px 8px}.dashboard{grid-template-columns:1fr;gap:12px}.card{padding:15px 13px}.cardhead{margin-bottom:11px}canvas{height:154px}.bands{gap:6px}.band{padding:9px 7px}.band-top{display:block}.band b{display:block;font-size:23px}.band small{font-size:11px}.scale{font-size:10px}#spectrum + .scale span:nth-last-child(2){display:none}footer{flex-wrap:wrap}}
@@ -25,20 +25,22 @@ main{padding:46px 0 26px}.hero{display:flex;justify-content:space-between;align-
 <main class="shell">
   <div class="hero">
     <h1>Звук <span>в кадре</span></h1>
-    <p>Посмотри, как музыка раскладывается на частоты и рисует звуковую волну в реальном времени.</p>
+    <p>Смотри, как звук из Spotify, плеера или другого приложения оживляет графики в реальном времени.</p>
   </div>
   <section class="player" id="player" aria-label="Источник звука">
-    <button class="play" id="play" type="button" aria-label="Включить демо">▶</button>
-    <div class="track"><strong id="track-title">Ночной импульс</strong><span id="track-kind">Демо-трек</span></div>
-    <div class="timeline"><span class="time" id="elapsed">0:00</span><input id="seek" type="range" min="0" max="16" value="0" step=".05" aria-label="Позиция воспроизведения"><span class="time" id="duration">0:16</span></div>
+    <button class="play" id="play" type="button" aria-label="Подключить звук компьютера">▶</button>
+    <div class="track"><strong id="track-title">Звук компьютера</strong><span id="track-kind">Подключение к прямому эфиру</span></div>
+    <div class="timeline"><span class="time" id="elapsed">—</span><input id="seek" type="range" min="0" max="1" value="0" step=".05" aria-label="Позиция воспроизведения" disabled><span class="time" id="duration">—</span></div>
     <div class="sources" aria-label="Выбрать источник">
-      <button class="source" id="demo" type="button" aria-pressed="true">Демо</button>
+      <button class="source primary" id="system" type="button" aria-describedby="capture-hint" aria-pressed="false">Звук компьютера</button>
+      <button class="source" id="demo" type="button" aria-pressed="false">Демо</button>
       <button class="source" id="upload" type="button" aria-pressed="false">Аудиофайл</button>
       <button class="source" id="tab" type="button" aria-pressed="false">Звук вкладки</button>
       <button class="source" id="mic" type="button" aria-pressed="false">Микрофон</button>
     </div>
     <input type="file" id="file" accept="audio/*,.mp3,.wav,.ogg,.m4a,.flac" hidden>
     <audio id="audio" preload="metadata"></audio>
+    <p class="capture-hint" id="capture-hint">В Chrome нажми <strong>«Звук компьютера»</strong>, выбери <strong>«Весь экран»</strong> и включи <strong>«Поделиться системным звуком»</strong>.</p>
     <p class="feedback" id="feedback" role="status"></p>
   </section>
   <div class="dashboard">
@@ -82,7 +84,14 @@ const bands = [['low',20,250],['mid',250,2000],['high',2000,20000]].map(([id,fro
 const demoDuration = 16;
 const waveSamples = 1152;
 let context, analyser, frequency, waveform, fileNode, output, demoBuffer, demoNode, stream, streamNode, fileUrl;
-let mode = 'demo', demoOffset = 0, demoStarted = 0, live = false, request = 0, lastMetrics = 0;
+let mode = 'system', demoOffset = 0, demoStarted = 0, live = false, request = 0, lastMetrics = 0;
+let captureRequest = null;
+let lastAudible = -Infinity;
+const isCapture = name => name === 'system' || name === 'tab' || name === 'mic';
+function changeStatus(message) {
+  const label = status.lastElementChild;
+  if (label.textContent !== message) label.textContent = message;
+}
 const formatTime = seconds => {
   const whole = Number.isFinite(seconds) ? Math.floor(seconds) : 0;
   return Math.floor(whole/60) + ':' + String(whole%60).padStart(2,'0');
@@ -91,10 +100,12 @@ const formatTime = seconds => {
 function setLive(value) {
   live = value;
   status.classList.toggle('live',value);
-  status.lastElementChild.textContent = value ? 'Сигнал в эфире' : 'Ожидание сигнала';
-  const capture = mode === 'tab' || mode === 'mic';
+  lastAudible = -Infinity;
+  const capture = isCapture(mode);
+  changeStatus(value ? (capture ? 'Подключено · ждём звук' : 'Сигнал в эфире') : 'Ожидание сигнала');
   play.textContent = value ? (capture ? '■' : 'Ⅱ') : '▶';
-  play.setAttribute('aria-label', value ? (capture ? 'Остановить захват' : 'Пауза') : mode === 'demo' ? 'Включить демо' : 'Воспроизвести');
+  play.setAttribute('aria-label', value ? (capture ? 'Остановить захват' : 'Пауза') : mode === 'system' ? 'Подключить звук компьютера' : mode === 'demo' ? 'Включить демо' : capture ? 'Подключить источник' : 'Воспроизвести');
+  byId('system').setAttribute('aria-pressed',String(mode === 'system' && value));
 }
 
 async function startContext() {
@@ -195,7 +206,7 @@ function source(name,title,subtitle) {
   for (const [button,sourceName] of [['demo','demo'],['upload','file'],['tab','tab'],['mic','mic']]) {
     byId(button).setAttribute('aria-pressed',String(name === sourceName));
   }
-  seek.disabled = name === 'tab' || name === 'mic';
+  seek.disabled = isCapture(name);
   feedback.textContent = '';
   setLive(false);
 }
@@ -227,27 +238,51 @@ async function useFile(file) {
   }
 }
 async function capture(name) {
+  if (captureRequest?.name === name || (live && mode === name)) return;
   const pending = ++request;
+  const button = byId(name);
+  captureRequest = {name,pending};
+  button.setAttribute('aria-busy','true');
   const devices = navigator.mediaDevices;
   feedback.textContent = '';
   let incoming;
   try {
-    if (name === 'tab' && !devices?.getDisplayMedia) throw new Error('Захват звука вкладки здесь недоступен. Попробуй настольный Chrome или Edge.');
+    if (name !== 'mic' && !devices?.getDisplayMedia) throw new Error('Захват экрана здесь недоступен. Открой PULSE в отдельном окне Google Chrome.');
     if (name === 'mic' && !devices?.getUserMedia) throw new Error('Микрофон недоступен в этом браузере.');
-    const ready = startContext();
-    // Request capture in the original click so the browser can show its picker.
-    const selected = name === 'tab' ? devices.getDisplayMedia({video:true,audio:true}) : devices.getUserMedia({audio:true});
-    [incoming] = await Promise.all([selected.then(value => {
-      incoming = value;
-      if (pending !== request) value.getTracks().forEach(item => item.stop());
-      return value;
-    }),ready.catch(error => error)]);
-    await ready;
-    if (pending !== request) return;
-    if (!incoming.getAudioTracks().length) throw new Error('Выбери вкладку с музыкой и включи «Поделиться звуком вкладки».');
-    source(name,name === 'tab' ? 'Звук вкладки' : 'Микрофон','Анализ в реальном времени');
+    const ready = startContext().then(() => null, error => error);
+    if (name === 'mic') {
+      incoming = await devices.getUserMedia({audio:true});
+    } else {
+      const system = name === 'system';
+      incoming = await devices.getDisplayMedia({
+        video: {displaySurface:system ? 'monitor' : 'browser'},
+        audio: {suppressLocalAudioPlayback:false},
+        systemAudio: system ? 'include' : 'exclude',
+        windowAudio: system ? 'system' : 'exclude',
+        monitorTypeSurfaces: system ? 'include' : 'exclude',
+        selfBrowserSurface: 'exclude'
+      });
+    }
+    const contextError = await ready;
+    if (pending !== request) {
+      incoming.getTracks().forEach(item => item.stop());
+      return;
+    }
+    if (contextError) throw contextError;
+    const surface = incoming.getVideoTracks()[0]?.getSettings().displaySurface;
+    if (name === 'system' && surface === 'browser') {
+      throw new Error('Выбрана вкладка. Чтобы слышать приложения на компьютере, выбери «Весь экран» и включи системный звук.');
+    }
+    if (!incoming.getAudioTracks().length) {
+      throw new Error(name === 'system'
+        ? 'Экран подключился без звука. Выбери «Весь экран» и включи «Поделиться системным звуком». Если переключателя нет, открой сайт в Google Chrome.'
+        : 'Выбери вкладку с музыкой и включи «Поделиться звуком вкладки».');
+    }
+    const title = {system:'Звук компьютера',tab:'Звук вкладки',mic:'Микрофон'}[name];
+    source(name,title,'Прямой эфир');
+    // The capture picker requires video. Only the audio tracks enter the analyser.
     stream = incoming;
-    streamNode = context.createMediaStreamSource(stream);
+    streamNode = context.createMediaStreamSource(new MediaStream(stream.getAudioTracks()));
     streamNode.connect(analyser);
     for (const item of stream.getTracks()) item.addEventListener('ended',() => {
       if (stream !== incoming) return;
@@ -257,10 +292,16 @@ async function capture(name) {
     setLive(true);
   } catch (error) {
     incoming?.getTracks().forEach(item => item.stop());
+    if (stream === incoming && incoming) stopStream();
     if (pending !== request) return;
-    if (error.name === 'NotAllowedError' || error.name === 'AbortError') {
-      feedback.textContent = name === 'tab' ? 'Выбор вкладки отменён или браузер не дал доступ.' : 'Разреши доступ к микрофону в браузере и попробуй снова.';
+    if (error.name === 'NotAllowedError' || error.name === 'AbortError' || error.name === 'NotReadableError') {
+      feedback.textContent = name === 'system'
+        ? 'Захват не запустился. Открой PULSE в Google Chrome. Если macOS запросила доступ к записи экрана и системного звука, выдай его Chrome и попробуй снова.'
+        : name === 'tab' ? 'Выбор вкладки отменён или браузер не дал доступ.' : 'Разреши доступ к микрофону в браузере и попробуй снова.';
     } else showError(error);
+  } finally {
+    button.removeAttribute('aria-busy');
+    if (captureRequest?.pending === pending) captureRequest = null;
   }
 }
 play.addEventListener('click',async () => {
@@ -272,7 +313,7 @@ play.addEventListener('click',async () => {
     setLive(false);
     return;
   }
-  if (mode === 'tab' || mode === 'mic') { await capture(mode); return; }
+  if (isCapture(mode)) { await capture(mode); return; }
   const pending = ++request;
   try {
     await startContext();
@@ -281,6 +322,7 @@ play.addEventListener('click',async () => {
     if (mode === 'file') await audio.play();
   } catch (error) { if (pending === request) showError(error); }
 });
+byId('system').addEventListener('click',() => capture('system'));
 byId('demo').addEventListener('click',useDemo);
 byId('tab').addEventListener('click',() => capture('tab'));
 byId('mic').addEventListener('click',() => capture('mic'));
@@ -441,6 +483,15 @@ function frame(now) {
   spectrumFrame();
   waveFrame();
   if (now-lastMetrics > 85) {
+    if (live && isCapture(mode)) {
+      for (const sample of waveform) {
+        if (Math.abs(sample) > .001) {
+          lastAudible = now;
+          break;
+        }
+      }
+      changeStatus(now-lastAudible < 1200 ? 'Сигнал в эфире' : 'Подключено · ждём звук');
+    }
     updateBands();
     timeline();
     lastMetrics = now;
