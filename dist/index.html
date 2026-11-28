@@ -14,7 +14,7 @@ main{padding:46px 0 26px}.hero{display:flex;justify-content:space-between;align-
 .player{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px 17px;display:flex;align-items:center;gap:14px;margin-bottom:16px;position:relative;flex-wrap:wrap}.player.drag{border-color:var(--lime)}.play{border:0;background:var(--lime);color:#191d11;border-radius:11px;width:49px;height:49px;flex:none;font-size:21px;font-weight:850;display:grid;place-items:center}.play:hover{background:#e5ff9e}.track{min-width:120px;max-width:240px;flex:1}.track strong,.track span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.track strong{font-size:15px}.track span{font-size:13px;color:var(--muted)}.timeline{display:flex;align-items:center;gap:9px;min-width:140px;flex:1.2}.time{font:12px var(--mono);color:var(--muted)}input[type=range]{min-width:50px;width:100%;accent-color:var(--lime);height:4px;margin:0}input:disabled{opacity:.34}.sources{display:flex;gap:6px;flex-wrap:wrap}.source{color:var(--ink);background:#22241e;border:1px solid #393c32;border-radius:8px;font-weight:620;font-size:14px;padding:8px 12px}.source:hover,.source[aria-pressed=true]{background:#303625;border-color:#687646;color:var(--lime)}.feedback{color:var(--coral);font-size:14px;width:100%;margin:0}.feedback:empty{display:none}
 .dashboard{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:16px}.card{min-width:0;border:1px solid var(--line);background:var(--panel);border-radius:16px;padding:19px 20px 16px;overflow:hidden}.cardhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:15px}.card h2{font-size:19px;line-height:1.2;letter-spacing:-.028em;margin:0}.cardhead span,.scale{font:12px var(--mono);color:var(--muted)}canvas{display:block;width:100%;height:190px}.scale{display:flex;justify-content:space-between;margin-top:9px;gap:6px;white-space:nowrap}.dynamics{grid-column:1/-1}.bands{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.band{background:#151612;border:1px solid #2c2e26;border-radius:10px;padding:12px 13px 13px;color:var(--accent)}.band b{font:650 27px var(--mono);letter-spacing:-.07em}.band-top{display:flex;justify-content:space-between;align-items:center;gap:8px}.band label{color:var(--ink);font-size:14px;font-weight:650}.band small{display:block;color:var(--muted);font:12px var(--mono);margin:1px 0 10px}.meter{height:6px;border-radius:6px;background:#2c2e27;overflow:hidden}.meter i{display:block;height:100%;width:100%;transform-origin:left;transform:scaleX(0);background:var(--accent);border-radius:inherit}footer{display:flex;justify-content:space-between;gap:12px;margin-top:17px;color:var(--muted);font-size:13px}.drop-note{display:none}
 @media(max-width:1000px){.timeline{order:2;flex-basis:100%}.track{max-width:none}.sources{margin-left:auto}}
-@media(max-width:720px){.shell{width:calc(100% - 30px)}.top{min-height:60px}.brand{font-size:18px}.mark{width:31px;height:31px}.status{font-size:12px}main{padding-top:33px}.hero{display:block;margin-bottom:23px}.hero h1{font-size:clamp(46px,12.4vw,82px)}.hero p{margin:16px 0 0}.player{padding:11px;gap:10px}.sources{width:100%;margin:0}.source{flex:1;padding:7px 8px}.dashboard{grid-template-columns:1fr;gap:12px}.card{padding:15px 13px}.cardhead{margin-bottom:11px}canvas{height:154px}.bands{gap:6px}.band{padding:9px 7px}.band-top{display:block}.band b{display:block;font-size:23px}.band small{font-size:11px}.scale{font-size:10px}footer{flex-wrap:wrap}}
+@media(max-width:720px){.shell{width:calc(100% - 30px)}.top{min-height:60px}.brand{font-size:18px}.mark{width:31px;height:31px}.status{font-size:12px}main{padding-top:33px}.hero{display:block;margin-bottom:23px}.hero h1{font-size:clamp(46px,12.4vw,82px)}.hero p{margin:16px 0 0}.player{padding:11px;gap:10px}.sources{width:100%;margin:0}.source{flex:1;padding:7px 8px}.dashboard{grid-template-columns:1fr;gap:12px}.card{padding:15px 13px}.cardhead{margin-bottom:11px}canvas{height:154px}.bands{gap:6px}.band{padding:9px 7px}.band-top{display:block}.band b{display:block;font-size:23px}.band small{font-size:11px}.scale{font-size:10px}#spectrum + .scale span:nth-last-child(2){display:none}footer{flex-wrap:wrap}}
 </style>
 </head>
 <body>
@@ -337,6 +337,7 @@ function plot(canvas) {
   }
   const ctx = canvas.getContext('2d');
   ctx.setTransform(ratio,0,0,ratio,0,0);
+  ctx.shadowBlur = 0;
   ctx.fillStyle = '#141510';
   ctx.fillRect(0,0,w,h);
   return {ctx,w,h};
@@ -424,10 +425,10 @@ function updateBands() {
     if (live) {
       const first = Math.ceil(band.from/binHz);
       const end = Math.min(Math.ceil(band.to/binHz),frequency.length);
-      // A Hann window folds about 8/3 times the tone's peak power across FFT bins.
+      // Add the power in the positive-frequency bins for this band.
       for (let bin=first;bin<end;bin++) energy += 10**(frequency[bin]/10);
     }
-    const level = Math.min(0,10*Math.log10(energy*8/3));
+    const level = Math.min(0,10*Math.log10(energy*2/.3046));
     band.value.textContent = level < -94 ? '−∞' : String(Math.round(level)).replace('-','−');
     band.meter.style.transform = 'scaleX(' + Math.max(0,(level+94)/94) + ')';
   }
