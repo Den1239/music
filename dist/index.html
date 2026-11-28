@@ -253,65 +253,61 @@ INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
 DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.-->
-<style id="pulse-column">
-main.shell { width: min(760px, calc(100% - 42px)); }
-.dashboard { grid-template-columns: minmax(0, 1fr); gap: clamp(16px, 3vw, 25px); }
-.card { padding: clamp(15px, 2.5vw, 24px); }
-.cardhead {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 8px 14px;
-  flex-wrap: wrap;
-  margin: 0 0 14px;
+<style id="pulse-eq">
+main.shell { width: min(1010px, calc(100% - 56px)); }
+.dashboard { grid-template-columns: minmax(0,1fr); gap: clamp(13px,2vw,20px); }
+.plot-row { display:grid; grid-template-columns:minmax(0,1fr) minmax(108px,25%); align-items:center; gap:clamp(11px,3vw,38px); min-width:0; }
+.plot-row .card { min-width:0; }
+.plot-row .dynamics { grid-column:auto; }
+.plot-row canvas { height:clamp(122px,22vw,208px); }
+.caption {
+  color:rgba(247,231,245,.61);
+  font:480 clamp(13px,2vw,21px)/1.25 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  letter-spacing:-.022em;
+  margin:0;
 }
-.cardhead h2 {
-  color: #f6e9ed;
-  font: 570 clamp(17px, 2.4vw, 22px)/1.2 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  letter-spacing: -.02em;
+.caption small {
+  display:block;
+  margin-top:5px;
+  color:rgba(241,225,242,.48);
+  font:420 clamp(10px,1.4vw,13px)/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  letter-spacing:0;
 }
-.cardhead span, .scale, .band small {
-  color: #bbaabf;
-  font: 450 12px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  letter-spacing: .025em;
-  font-variant-numeric: tabular-nums;
+.dynamics .bands { grid-template-columns:minmax(0,1fr); gap:12px; }
+.dynamics .meter { height:9px; }
+.band-caption { display:grid; gap:12px; color:rgba(247,231,245,.61); font:470 clamp(11px,1.6vw,15px)/1.1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+.band-caption span { min-height:9px; display:flex; align-items:center; gap:6px; }
+.band-caption i { width:5px; height:5px; border-radius:50%; background:var(--accent); flex:none; }
+.equalizer { margin-top:clamp(20px,4vw,42px); padding:clamp(14px,2.5vw,24px); }
+.eq-head { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px; }
+.eq-head h2 { color:#e9dcec; font:550 clamp(16px,2vw,20px)/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; letter-spacing:-.02em; }
+.eq-actions { display:flex; gap:7px; }
+.eq-button {
+  background:#1f1a28; border:1px solid #3b3044; border-radius:7px; color:#e3cfe3;
+  padding:6px 10px; font:500 13px/1.25 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
 }
-.scale { display: flex; margin: 9px 2px 0; min-height: 16px; }
-canvas { height: clamp(155px, 31vw, 255px); }
-.bands { grid-template-columns: minmax(0, 1fr); gap: 15px; }
-.band-top, .band small {
-  position: static;
-  width: auto;
-  height: auto;
-  margin: 0;
-  clip-path: none;
-  overflow: visible;
+.eq-button:hover { border-color:#aa729e; }
+.eq-button[aria-pressed=true] { color:#19121c; background:#f0bbd5; border-color:#f0bbd5; }
+.eq-surface { position:relative; min-width:0; border:1px solid #362b40; border-radius:8px; overflow:hidden; }
+#eq-canvas { height:clamp(205px,34vw,322px); border-radius:0; }
+.eq-handle {
+  appearance:none; position:absolute; z-index:1; width:26px; height:26px; margin:0; transform:translate(-50%,-50%);
+  border:1px solid #efbedb; border-radius:50%; background:#211629; color:#f5d0e9; touch-action:none;
+  cursor:grab; padding:0; font:560 12px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
 }
-.band-top { display: flex; }
-.band-top label {
-  color: #f1e8ea;
-  font: 540 15px/1.3 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-}
-.band-top b {
-  color: var(--accent);
-  font: 510 14px/1.3 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0;
-}
-.band small { display: block; margin: 1px 0 7px; }
-.meter { height: 13px; }
-.ring-scale { flex-wrap: wrap; }
-.particle-card { width: 100%; aspect-ratio: auto; margin: 0; padding: clamp(15px, 2.5vw, 24px); }
-#particles, #frequency-ring {
-  width: min(100%, 530px);
-  height: auto;
-  aspect-ratio: 1;
-  margin: auto;
-}
-#stereo-scope { height: clamp(205px, 49vw, 340px); }
-@media(max-width: 440px) {
-  .cardhead { margin-bottom: 10px; }
-  .scale { font-size: 11px; }
+.eq-handle:hover,.eq-handle[data-selected=true] { background:#e8a5cc; color:#211629; box-shadow:0 0 16px #ed9fca66; }
+.eq-handle:active { cursor:grabbing; }
+.eq-meta { display:flex; color:#b8a4bf; justify-content:space-between; gap:9px; flex-wrap:wrap; font:450 12px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; margin-top:9px; }
+.eq-meta a { color:#efbbdc; }
+.eq-status[data-mode=active] { color:#f0bbd5; }
+.particle-row { margin-top:clamp(18px,3vw,30px); }
+.particle-row .particle-card { width:min(100%,530px); margin:0 auto; }
+.particle-row #particles { height:auto; }
+@media(max-width:500px) {
+  main.shell { width:calc(100% - 24px); }
+  .plot-row { grid-template-columns:minmax(0,1fr) 95px; }
+  .band-caption { gap:12px; }
+  .eq-handle { width:23px; height:23px; }
 }
 </style>
 </head>
@@ -330,48 +326,60 @@ canvas { height: clamp(155px, 31vw, 255px); }
   <p class="capture-hint" id="capture-hint">При первом запуске разреши PULSE доступ к системному аудио macOS. Если звук уже играет, а графики стоят, проверь разрешение в настройках конфиденциальности и нажми «Переподключить» в PULSE.</p>
 </section>
   <div class="dashboard">
+    <div class="plot-row">
     <section class="card">
       <div class="cardhead"><h2>Спектр частот</h2><span>FFT · 4 096</span></div>
       <canvas id="spectrum" role="img" aria-label="Уровень звука по частотам"></canvas>
       <div class="scale" aria-hidden="true"><span>20 Гц</span><span>100 Гц</span><span>500 Гц</span><span>2 кГц</span><span>10 кГц</span><span>20 кГц</span></div>
     </section>
+      <h2 class="caption" id="caption-spectrum">Спектр частот<small>20 Гц – 20 кГц</small></h2>
+    </div>
+    <div class="plot-row">
     <section class="card">
       <div class="cardhead"><h2>Звуковая волна</h2><span id="wave-window">≈ 24 мс</span></div>
       <canvas id="wave" role="img" aria-label="Форма звуковой волны во времени"></canvas>
       <div class="scale" aria-hidden="true"><span id="wave-start">−24 мс</span><span>0 мс</span></div>
     </section>
+      <h2 class="caption" id="caption-wave">Звуковая волна<small>Форма сигнала</small></h2>
+    </div>
+    <div class="plot-row">
     <section class="card dynamics">
-      <div class="cardhead"><h2>Уровни по диапазонам</h2><span>дБFS</span></div>
+      <div class="cardhead"><h2>Динамика по диапазонам</h2><span>Уровень · дБ FS</span></div>
       <div class="bands">
         <div class="band" style="--accent:var(--lime)"><div class="band-top"><label>Низкие</label><b id="low">−∞</b></div><small>20–250 Гц</small><div class="meter" aria-hidden="true"><i></i></div></div>
         <div class="band" style="--accent:var(--violet)"><div class="band-top"><label>Средние</label><b id="mid">−∞</b></div><small>250 Гц – 2 кГц</small><div class="meter" aria-hidden="true"><i></i></div></div>
         <div class="band" style="--accent:var(--coral)"><div class="band-top"><label>Высокие</label><b id="high">−∞</b></div><small>2–20 кГц</small><div class="meter" aria-hidden="true"><i></i></div></div>
       </div>
     </section>
-    <section class="card particle-card" aria-labelledby="particle-title">
-      <div class="cardhead"><h2 id="particle-title">3D-частицы</h2></div>
+      <div class="band-caption" aria-label="Уровни частот">
+        <span style="--accent:var(--lime)"><i></i>Низкие</span>
+        <span style="--accent:var(--violet)"><i></i>Средние</span>
+        <span style="--accent:var(--coral)"><i></i>Высокие</span>
+      </div>
+    </div>
+  </div>
+  <section class="card equalizer" id="equalizer" aria-labelledby="eq-title">
+    <div class="eq-head">
+      <h2 id="eq-title">Эквалайзер</h2>
+      <div class="eq-actions">
+        <button class="eq-button" id="eq-reset" type="button">Сбросить</button>
+        <button class="eq-button" id="eq-toggle" type="button" aria-pressed="false">Включить</button>
+      </div>
+    </div>
+    <div class="eq-surface" id="eq-surface">
+      <canvas id="eq-canvas" role="img" aria-label="Кривая эквалайзера. По горизонтали частота, по вертикали усиление."></canvas>
+    </div>
+    <div class="eq-meta">
+      <span id="eq-readout"></span>
+      <span class="eq-status" id="eq-status" role="status">Обход включён</span>
+      <a id="eq-local-link" href="http://127.0.0.1:47321/#equalizer" hidden>Открыть управление звуком на этом Mac</a>
+    </div>
+  </section>
+  <div class="plot-row particle-row">
+    <section class="card particle-card" aria-labelledby="caption-particles">
       <canvas id="particles" role="img" aria-label="Облако светящихся 3D-частиц"></canvas>
     </section>
-    <section class="card" aria-labelledby="spectrogram-title">
-      <div class="cardhead"><h2 id="spectrogram-title">Спектрограмма</h2><span>Последние 15 с</span></div>
-      <canvas id="spectrogram" role="img" aria-label="Вертикальная шкала частот: низкие внизу, высокие наверху. Горизонтальная шкала времени: новые данные справа."></canvas>
-      <div class="scale" aria-hidden="true"><span>−15 с</span><span>−10 с</span><span>−5 с</span><span>Сейчас</span></div>
-    </section>
-    <section class="card" aria-labelledby="frequency-ring-title">
-      <div class="cardhead"><h2 id="frequency-ring-title">Кольцо частот</h2><span>20 Гц – 20 кГц</span></div>
-      <canvas id="frequency-ring" role="img" aria-label="Частоты расположены по часовой стрелке от низких к высоким. Длина луча показывает уровень."></canvas>
-      <div class="scale ring-scale" aria-hidden="true"><span>Низкие · золотой</span><span>Средние · лиловый</span><span>Высокие · розовый</span></div>
-    </section>
-    <section class="card" aria-labelledby="waterfall-title">
-      <div class="cardhead"><h2 id="waterfall-title">3D-водопад</h2><span>Последние 7 с</span></div>
-      <canvas id="waterfall" role="img" aria-label="История спектра в перспективе. Текущий спектр ближе, предыдущие уходят в глубину."></canvas>
-      <div class="scale" aria-hidden="true"><span>20 Гц</span><span>Частота</span><span>20 кГц</span></div>
-    </section>
-    <section class="card" aria-labelledby="stereo-scope-title">
-      <div class="cardhead"><h2 id="stereo-scope-title">Стереоскоп</h2><span>Левый + правый каналы</span></div>
-      <canvas id="stereo-scope" role="img" aria-label="Фигура стереосигнала. Ширина показывает разницу между левым и правым каналами."></canvas>
-      <div class="scale" aria-hidden="true"><span>↔ Разница каналов</span><span>↕ Сумма каналов</span></div>
-    </section>
+    <h2 class="caption" id="caption-particles">3D-частицы</h2>
   </div>
   <footer><span>Звук обрабатывается на этом Mac</span></footer>
 </main>
@@ -455,20 +463,12 @@ function pulseStatus(message) {
   smoothed.fill(0);
   lastSequence = undefined;
 }
-function unpackSamples(encoded, count) {
-  if (typeof encoded !== 'string') return null;
+function pulseSamples(encoded, rate) {
   const received = atob(encoded);
-  if (received.length !== count*4) return null;
+  if (received.length !== fftSize * 4 || !Number.isFinite(rate) || rate <= 0) return;
   const bytes = new Uint8Array(received.length);
   for (let i=0; i<bytes.length; i++) bytes[i] = received.charCodeAt(i);
-  return new Float32Array(bytes.buffer);
-}
-function pulseSamples(encoded, rate, stereoEncoded) {
-  if (!Number.isFinite(rate) || rate <= 0) return;
-  const samples = unpackSamples(encoded,fftSize);
-  if (!samples) return;
-  waveform.set(samples);
-  stereoSamples = unpackSamples(stereoEncoded,768*2);
+  waveform.set(new Float32Array(bytes.buffer));
   lastFrame = performance.now();
   if (waveform.some(value => Math.abs(value) > .0008)) lastAudible = lastFrame;
   if (rate !== context.sampleRate) {
@@ -501,7 +501,7 @@ function frame(now) {
     band.meter.style.transform = 'scaleX(' + band.intensity.toFixed(4) + ')';
   }
   particleFrame(dt);
-  paintNewPanels(dt,now);
+  paintEQ();
   requestAnimationFrame(frame);
 }
 const bridge = window.webkit?.messageHandlers?.pulse;
@@ -526,13 +526,15 @@ async function pollFrame() {
     if (response.status !== 204) {
       const packet = await response.json();
       if (packet.state !== connection) pulseStatus(packet.state);
+      acceptEQ(packet.eq);
       if (packet.samples && packet.sequence !== lastSequence) {
         lastSequence = packet.sequence;
-        pulseSamples(packet.samples, packet.sampleRate, packet.stereo);
+        pulseSamples(packet.samples, packet.sampleRate);
       }
     }
   } catch {
     if (performance.now()-lastSuccess > 500) pulseStatus('Нет связи с PULSE. Открой приложение и проверь разрешения.');
+    if (onThisMac) setEQStatus('offline');
     delay = 1800;
   } finally {
     polling = false;
@@ -783,199 +785,224 @@ function particleFrame(dt) {
   ctx.globalAlpha = 1;
 }
 
-const historyBins = 96;
-const historyLength = 150;
-const historyInterval = 100;
-const audioHistory = Array.from({length:historyLength}, () => new Uint8Array(historyBins));
-const historyPixels = document.createElement('canvas');
-historyPixels.width = historyLength;
-historyPixels.height = historyBins;
-const historyContext = historyPixels.getContext('2d');
-const historyImage = historyContext.createImageData(historyLength,historyBins);
-let historyHead = 0;
-let historyVersion = 0;
-let paintedHistory = -1;
-let nextHistory = 0;
-let stereoSamples = null;
-const ringLevels = new Float32Array(historyBins);
+const EQ = {
+  enabled: false,
+  bands: [70,180,600,2200,7500].map(frequency => ({frequency,gain:0,q:1.1})),
+};
+const eqCanvas = byId('eq-canvas');
+const eqSurface = byId('eq-surface');
+const eqToggle = byId('eq-toggle');
+const eqReset = byId('eq-reset');
+const eqStatus = byId('eq-status');
+const eqReadout = byId('eq-readout');
+const eqLow = 25;
+const eqHigh = 18000;
+const eqMin = -15;
+const eqMax = 12;
+let eqSelected = 0;
+let eqDirty = true;
+let eqSynced = false;
+let eqWriting = false;
+let eqPending = false;
+let eqTimer;
+let eqLastEdit = -Infinity;
+let eqBox;
 
-const newPanels = ['spectrogram','frequency-ring','waterfall','stereo-scope'].map(id => ({
-  canvas: byId(id),
-  visible: true,
-}));
-if (typeof IntersectionObserver === 'function') {
-  for (const panel of newPanels) {
-    new IntersectionObserver(([entry]) => {
-      panel.visible = entry.isIntersecting;
-    }).observe(panel.canvas);
+const handles = EQ.bands.map((_,i) => {
+  const handle = document.createElement('button');
+  handle.className = 'eq-handle';
+  handle.type = 'button';
+  handle.textContent = i+1;
+  handle.disabled = !onThisMac;
+  eqSurface.append(handle);
+  const select = () => { eqSelected = i; showEQ(); };
+  handle.addEventListener('focus',select);
+  handle.addEventListener('pointerdown',event => {
+    if (event.button !== 0) return;
+    select();
+    handle.setPointerCapture(event.pointerId);
+  });
+  handle.addEventListener('pointermove',event => {
+    if (!handle.hasPointerCapture(event.pointerId) || !eqBox) return;
+    const box = eqCanvas.getBoundingClientRect();
+    EQ.bands[i].frequency = Math.round(eqLow*(eqHigh/eqLow)**clamp((event.clientX-box.left-eqBox.left)/eqBox.width,0,1));
+    EQ.bands[i].gain = Math.round((eqMax-clamp((event.clientY-box.top-eqBox.top)/eqBox.height,0,1)*(eqMax-eqMin))*10)/10;
+    if (!EQ.enabled) { EQ.enabled = true; setEQStatus('starting'); }
+    queueEQ();
+  });
+  handle.addEventListener('keydown',event => {
+    const band = EQ.bands[i];
+    const step = event.shiftKey ? 2 : .5;
+    if (event.key === 'ArrowLeft') band.frequency = Math.round(clamp(band.frequency/1.09,eqLow,eqHigh));
+    else if (event.key === 'ArrowRight') band.frequency = Math.round(clamp(band.frequency*1.09,eqLow,eqHigh));
+    else if (event.key === 'ArrowUp') band.gain = clamp(band.gain+step,eqMin,eqMax);
+    else if (event.key === 'ArrowDown') band.gain = clamp(band.gain-step,eqMin,eqMax);
+    else return;
+    event.preventDefault();
+    if (!EQ.enabled) { EQ.enabled = true; setEQStatus('starting'); }
+    queueEQ();
+  });
+  return handle;
+});
+
+function clamp(value,min,max) { return Math.max(min,Math.min(max,value)); }
+function eqCoordinate(hz) { return Math.log(hz/eqLow)/Math.log(eqHigh/eqLow); }
+
+function responseAt(hz,rate) {
+  const w = Math.min(Math.PI*.99,2*Math.PI*hz/rate);
+  const c1 = Math.cos(w), s1 = Math.sin(w), c2 = Math.cos(2*w), s2 = Math.sin(2*w);
+  let result = 0;
+  for (const band of EQ.bands) {
+    if (Math.abs(band.gain)<.01) continue;
+    const tone = 2*Math.PI*Math.min(band.frequency,rate*.45)/rate;
+    const alpha = Math.sin(tone)/(2*band.q);
+    const a = 10**(band.gain/40);
+    const k = -2*Math.cos(tone);
+    const b2 = 1-alpha*a, a2 = 1-alpha/a;
+    const numerator = Math.hypot(1+alpha*a+k*c1+b2*c2,k*s1+b2*s2);
+    const denominator = Math.hypot(1+alpha/a+k*c1+a2*c2,k*s1+a2*s2);
+    result += 20*Math.log10(numerator/denominator);
   }
+  return result;
 }
 
-function bandHeight(index,count) {
-  if (!live) return 0;
-  const [first,last] = limits(index,count,context.sampleRate/fftSize);
-  let strongest = -Infinity;
-  for (let i=first; i<=last && i<frequency.length; i++) strongest = Math.max(strongest,frequency[i]);
-  return Math.max(0,Math.min(1,(strongest+99)/78));
+function showEQ() {
+  eqDirty = true;
+  eqToggle.setAttribute('aria-pressed',String(EQ.enabled));
+  eqToggle.textContent = EQ.enabled ? 'Выключить' : 'Включить';
+  const selected = EQ.bands[eqSelected];
+  eqReadout.textContent = selected.frequency+' Гц · '+(selected.gain>0?'+':'')+selected.gain.toFixed(1)+' дБ';
+  handles.forEach((handle,i) => {
+    const band = EQ.bands[i];
+    handle.dataset.selected = String(i === eqSelected);
+    handle.setAttribute('aria-label','Полоса '+(i+1)+', '+band.frequency+' Гц, '+band.gain.toFixed(1)+' дБ');
+  });
 }
 
-function sampleHistory(now) {
-  if (now < nextHistory) return;
-  const elapsed = nextHistory ? Math.floor((now-nextHistory)/historyInterval) : 0;
-  if (elapsed > 0) {
-    const missed = Math.min(historyLength,elapsed);
-    for (let i=0; i<missed; i++) {
-      audioHistory[historyHead].fill(0);
-      historyHead = (historyHead+1)%historyLength;
-    }
-  }
-  nextHistory = (nextHistory || now) + (elapsed+1)*historyInterval;
-  const slice = audioHistory[historyHead];
-  for (let i=0; i<historyBins; i++) slice[i] = Math.round(bandHeight(i,historyBins)*255);
-  historyHead = (historyHead+1)%historyLength;
-  historyVersion++;
-}
-
-function heatPalette(index) {
-  const stops = [[18,15,27],[53,40,90],[117,65,143],[203,104,147],[255,220,158]];
-  const position = index/255*(stops.length-1);
-  const left = Math.min(stops.length-2,Math.floor(position));
-  return stops[left].map((value,i) => Math.round(value+(stops[left+1][i]-value)*(position-left)));
-}
-const heatColors = Array.from({length:256}, (_,i) => heatPalette(i));
-
-function drawSpectrogram() {
-  const item = newPanels[0];
-  const canvas = item.canvas;
-  const size = canvas.clientWidth + 'x' + canvas.clientHeight + '@' + window.devicePixelRatio;
-  if (!item.visible || (paintedHistory === historyVersion && item.size === size)) return;
-  paintedHistory = historyVersion;
-  item.size = size;
-  const {ctx,w,h} = plot(canvas);
-  for (let x=0; x<historyLength; x++) {
-    const slice = audioHistory[(historyHead+x)%historyLength];
-    for (let bin=0; bin<historyBins; bin++) {
-      const color = heatColors[slice[bin]];
-      const i = ((historyBins-1-bin)*historyLength+x)*4;
-      historyImage.data[i] = color[0];
-      historyImage.data[i+1] = color[1];
-      historyImage.data[i+2] = color[2];
-      historyImage.data[i+3] = 255;
-    }
-  }
-  historyContext.putImageData(historyImage,0,0);
-  ctx.imageSmoothingEnabled = false;
-  ctx.drawImage(historyPixels,0,0,w,h);
-  grid(ctx,w,h,[0,1/3,2/3,1]);
-}
-
-function drawFrequencyRing(dt) {
-  if (!newPanels[1].visible) return;
-  const {ctx,w,h} = plot(newPanels[1].canvas);
-  const size = Math.min(w,h);
-  const centerX = w/2, centerY = h/2;
-  const base = size*.245;
-  const palette = ['#ffc99c','#caafff','#f78caf'];
-  for (let ring=1; ring<=3; ring++) {
-    ctx.strokeStyle = '#41324b';
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    ctx.arc(centerX,centerY,base+ring*size*.055,0,2*Math.PI);
-    ctx.stroke();
-  }
-  ctx.lineCap = 'round';
-  for (let i=0; i<historyBins; i++) {
-    const level = easeValue(ringLevels[i],bandHeight(i,historyBins),dt,.09,.28);
-    ringLevels[i] = level;
-    const theta = i/historyBins*Math.PI*2-Math.PI/2;
-    const x = Math.cos(theta), y = Math.sin(theta);
-    const start = base-size*.025*level;
-    const end = base+size*(.012+.191*level);
-    ctx.globalAlpha = .32+.67*level;
-    ctx.strokeStyle = palette[i < 35 ? 0 : i < 64 ? 1 : 2];
-    ctx.lineWidth = Math.max(1,size*.004);
-    ctx.beginPath();
-    ctx.moveTo(centerX+x*start,centerY+y*start);
-    ctx.lineTo(centerX+x*end,centerY+y*end);
-    ctx.stroke();
-    if (i>64 && level>.62) {
-      ctx.fillStyle = '#ffebc5';
-      ctx.beginPath();
-      ctx.arc(centerX+x*(end+size*.02),centerY+y*(end+size*.02),Math.max(1,size*.003),0,Math.PI*2);
-      ctx.fill();
-    }
-  }
-  ctx.lineCap = 'butt';
-  ctx.globalAlpha = 1;
-}
-
-function drawWaterfall() {
-  const item = newPanels[2];
-  const canvas = item.canvas;
-  const size = canvas.clientWidth + 'x' + canvas.clientHeight + '@' + window.devicePixelRatio;
-  if (!item.visible || (item.version === historyVersion && item.size === size)) return;
-  item.version = historyVersion;
-  item.size = size;
-  const {ctx,w,h} = plot(canvas);
-  const groups = 34;
-  for (let row=groups-1; row>=0; row--) {
-    const age = row/(groups-1);
-    const slice = audioHistory[(historyHead+historyLength-1-row*2)%historyLength];
-    const depth = 1-age;
-    const baseline = h*(.31+depth*.59);
-    const width = w*(.48+depth*.44);
-    const start = (w-width)/2;
-    const path = new Path2D();
-    path.moveTo(start,baseline-slice[0]/255*h*(.14+depth*.19));
-    for (let i=1; i<historyBins; i++) {
-      const x = start+i/(historyBins-1)*width;
-      const y = baseline-slice[i]/255*h*(.14+depth*.19);
-      path.lineTo(x,y);
-    }
-    ctx.strokeStyle = 'hsla('+(265+65*depth)+',80%,'+(58+24*depth)+'%,'+(.2+.73*depth)+')';
-    ctx.lineWidth = .75+depth*.9;
-    ctx.stroke(path);
-  }
-}
-
-function drawStereoScope() {
-  if (!newPanels[3].visible) return;
-  const {ctx,w,h} = plot(newPanels[3].canvas);
-  const span = Math.min(w,h)*.42;
-  const cx = w/2, cy = h/2;
-  ctx.strokeStyle = '#3e304b';
+function paintEQ() {
+  const w = eqCanvas.clientWidth, h = eqCanvas.clientHeight;
+  if (w<2 || h<2) return;
+  const ratio = Math.min(window.devicePixelRatio || 1,2);
+  if (!eqDirty && eqCanvas.width === Math.round(w*ratio) && eqCanvas.height === Math.round(h*ratio)) return;
+  eqDirty = false;
+  const {ctx} = plot(eqCanvas);
+  const left = 37, top = 15;
+  const width = w-left-18, height = h-top-28;
+  eqBox = {left,top,width,height};
+  const x = hz => left+eqCoordinate(hz)*width;
+  const y = db => top+(eqMax-db)/(eqMax-eqMin)*height;
+  ctx.font = '11px system-ui, sans-serif';
   ctx.lineWidth = 1;
-  ctx.beginPath();
-  ctx.moveTo(cx-span,cy); ctx.lineTo(cx+span,cy);
-  ctx.moveTo(cx,cy-span); ctx.lineTo(cx,cy+span);
-  ctx.stroke();
-  ctx.beginPath();
-  ctx.arc(cx,cy,span,0,Math.PI*2);
-  ctx.stroke();
-  if (!live || !stereoSamples) return;
-  ctx.strokeStyle = '#d5bbff';
-  ctx.lineWidth = 1.25;
-  ctx.shadowColor = '#b571ff';
-  ctx.shadowBlur = 8;
-  ctx.beginPath();
-  for (let i=0; i<stereoSamples.length; i+=2) {
-    const l = stereoSamples[i], r = stereoSamples[i+1];
-    const x = cx+Math.max(-1,Math.min(1,(l-r)*.9))*span;
-    const y = cy-Math.max(-1,Math.min(1,(l+r)*.9))*span;
-    if (i === 0) ctx.moveTo(x,y);
-    else ctx.lineTo(x,y);
+  for (const db of [12,6,0,-6,-12]) {
+    ctx.strokeStyle = db===0 ? '#58465e' : '#2e2436';
+    ctx.beginPath();
+    ctx.moveTo(left,y(db)); ctx.lineTo(left+width,y(db)); ctx.stroke();
+    ctx.fillStyle = '#ad96b4';
+    ctx.textAlign = 'right';
+    ctx.fillText((db>0?'+':'')+db,left-7,y(db)+4);
   }
+  for (const hz of [30,60,100,250,500,1000,2500,5000,10000]) {
+    ctx.strokeStyle = '#2e2436';
+    ctx.beginPath();
+    ctx.moveTo(x(hz),top); ctx.lineTo(x(hz),top+height); ctx.stroke();
+    if (w>380 || [30,100,500,2500,10000].includes(hz)) {
+      ctx.fillStyle = '#ad96b4';
+      ctx.textAlign = 'center';
+      ctx.fillText(hz>=1000 ? (hz/1000)+'к' : String(hz),x(hz),h-8);
+    }
+  }
+  const curve = [];
+  for (let i=0; i<=164; i++) {
+    const position = i/164;
+    curve.push([left+position*width,y(clamp(responseAt(eqLow*(eqHigh/eqLow)**position,context.sampleRate),eqMin,eqMax))]);
+  }
+  const glow = ctx.createLinearGradient(0,top,0,h);
+  glow.addColorStop(0,'#f19aca48');
+  glow.addColorStop(1,'#f19aca00');
+  ctx.beginPath();
+  ctx.moveTo(left,y(0));
+  for (const [px,py] of curve) ctx.lineTo(px,py);
+  ctx.lineTo(left+width,y(0));
+  ctx.closePath();
+  ctx.fillStyle = glow;
+  ctx.fill();
+  ctx.beginPath();
+  curve.forEach(([px,py],i) => i===0 ? ctx.moveTo(px,py) : ctx.lineTo(px,py));
+  ctx.strokeStyle = '#f0b5d8';
+  ctx.lineWidth = 1.65;
   ctx.stroke();
-  ctx.shadowBlur = 0;
+  handles.forEach((handle,i) => {
+    handle.style.left = x(EQ.bands[i].frequency)+'px';
+    handle.style.top = y(EQ.bands[i].gain)+'px';
+  });
 }
 
-function paintNewPanels(dt,now) {
-  sampleHistory(now);
-  drawSpectrogram();
-  drawFrequencyRing(dt);
-  drawWaterfall();
-  drawStereoScope();
+function setEQStatus(mode) {
+  eqStatus.dataset.mode = mode;
+  eqStatus.textContent = {bypass:'Обход включён',starting:'Подключение к аудиовыходу…',active:'Активен · системный звук',
+    error:'Аудиовыход недоступен · исходный звук восстановлен',offline:'Связь с локальным PULSE потеряна'}[mode] || '';
 }
+
+function acceptEQ(packet) {
+  if (!onThisMac || !packet?.settings) return;
+  if (packet.state === 'error' && !eqWriting && !eqPending) {
+    EQ.enabled = false;
+    setEQStatus('error');
+    showEQ();
+    return;
+  }
+  setEQStatus(packet.state);
+  if (!eqSynced || (!eqWriting && !eqPending && performance.now()-eqLastEdit>400)) {
+    if (JSON.stringify(EQ) !== JSON.stringify(packet.settings)) {
+      EQ.enabled = packet.settings.enabled;
+      EQ.bands = packet.settings.bands;
+      showEQ();
+    }
+    eqSynced = true;
+  }
+}
+
+function queueEQ(immediate = false) {
+  eqLastEdit = performance.now();
+  eqPending = true;
+  showEQ();
+  if (immediate) { clearTimeout(eqTimer); eqTimer = undefined; }
+  if (eqTimer === undefined && !eqWriting) {
+    eqTimer = setTimeout(sendEQ,immediate?0:30);
+  }
+}
+async function sendEQ() {
+  eqTimer = undefined;
+  if (eqWriting || !eqPending) return;
+  eqWriting = true;
+  eqPending = false;
+  try {
+    const response = await fetch('/eq',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(EQ),signal:AbortSignal.timeout(3500)});
+    if (!response.ok) throw new Error('EQ update failed');
+  } catch {
+    setEQStatus('offline');
+  } finally {
+    eqWriting = false;
+    if (eqPending && eqTimer === undefined) eqTimer = setTimeout(sendEQ,25);
+  }
+}
+
+eqToggle.addEventListener('click',() => {
+  EQ.enabled = !EQ.enabled;
+  setEQStatus(EQ.enabled?'starting':'bypass');
+  queueEQ(true);
+});
+eqReset.addEventListener('click',() => {
+  EQ.bands = [70,180,600,2200,7500].map(frequency=>({frequency,gain:0,q:1.1}));
+  queueEQ(true);
+});
+if (!onThisMac) {
+  eqToggle.disabled = true;
+  eqReset.disabled = true;
+  eqStatus.hidden = true;
+  byId('eq-local-link').hidden = false;
+}
+showEQ();
 
 requestAnimationFrame(frame);
 </script>
