@@ -143,6 +143,18 @@ canvas {
   .card { border-radius: 12px }
   canvas { height: clamp(130px, 24vh, 210px) }
 }
+.particle-card {
+  width: min(100%, 570px);
+  aspect-ratio: 1;
+  margin: clamp(12px, 2vw, 23px) auto 0;
+  padding: clamp(9px, 1.4vw, 16px);
+}
+#particles {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+}
+.meter i { will-change: transform }
 @media (prefers-reduced-motion: reduce) {
   #listen { text-shadow: none }
 }
@@ -276,6 +288,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.-->
       </div>
     </section>
   </div>
+  <section class="card particle-card" aria-label="Частицы реагируют на звук в объёмной сцене">
+    <canvas id="particles" role="img" aria-label="Облако светящихся 3D-частиц"></canvas>
+  </section>
   <footer><span>Звук обрабатывается на этом Mac</span></footer>
 </main>
 <script>
@@ -284,7 +299,7 @@ const spectrum = byId('spectrum');
 const wave = byId('wave');
 const bands = [['low',20,250],['mid',250,2000],['high',2000,20000]].map(([id,from,to]) => {
   const value = byId(id);
-  return { value, from, to, meter:value.closest('.band').querySelector('.meter i') };
+  return { value, from, to, meter:value.closest('.band').querySelector('.meter i'), target:0, intensity:0 };
 });
 const fftSize = 4096;
 const waveSamples = 1152;
@@ -303,6 +318,13 @@ let live = false;
 let lastFrame = -Infinity;
 let lastAudible = -Infinity;
 let lastMetrics = 0;
+let lastPaint = 0;
+let spectrumLevels = new Float32Array(0);
+
+function easeValue(current, target, dt, attack, release) {
+  const time = target > current ? attack : release;
+  return current + (target-current) * (1-Math.exp(-dt/time));
+}
 let connection = 'Подключаю системный звук';
 let lastSequence;
 
@@ -376,12 +398,19 @@ function frame(now) {
     status.classList.toggle('live',audible);
     status.lastElementChild.textContent = message;
   }
-  spectrumFrame();
+  const dt = Math.min(.05, Math.max(.001,(now-lastPaint)/1000));
+  lastPaint = now;
+  spectrumFrame(dt);
   waveFrame();
-  if (now-lastMetrics > 85) {
+  if (now-lastMetrics > 33) {
     updateBands();
     lastMetrics = now;
   }
+  for (const band of bands) {
+    band.intensity = easeValue(band.intensity,band.target,dt,.13,.46);
+    band.meter.style.transform = 'scaleX(' + band.intensity.toFixed(4) + ')';
+  }
+  particleFrame(dt);
   requestAnimationFrame(frame);
 }
 const bridge = window.webkit?.messageHandlers?.pulse;
@@ -485,10 +514,11 @@ const limits = (position,count,binHz) => {
   const first = Math.max(1,Math.ceil(from/binHz));
   return [first,Math.max(first,Math.ceil(to/binHz)-1)];
 };
-function spectrumFrame() {
+function spectrumFrame(dt) {
   const {ctx,w,h} = plot(spectrum);
   grid(ctx,w,h,ticks);
   const count = Math.min(112,Math.max(28,Math.floor(w/6)));
+  if (spectrumLevels.length !== count) spectrumLevels = new Float32Array(count);
   const slot = w/count;
   const gap = slot > 5 ? 2 : 1;
   const gradient = ctx.createLinearGradient(0,h,0,0);
@@ -502,9 +532,11 @@ function spectrumFrame() {
       const [first,last] = limits(i,count,binHz);
       for (let bin=first;bin<=last && bin<frequency.length;bin++) strongest = Math.max(strongest,frequency[bin]);
     }
-    const amount = Math.max(0,Math.min(1,(strongest+100)/81));
+    const target = Math.max(0,Math.min(1,(strongest+100)/81));
+    const amount = easeValue(spectrumLevels[i],target,dt,.105,.36);
+    spectrumLevels[i] = amount;
     const bar = 2+amount*(h-6);
-    ctx.fillStyle = amount ? gradient : '#50344d';
+    ctx.fillStyle = amount > .007 ? gradient : '#50344d';
     ctx.fillRect(i*slot+gap/2,h-bar,slot-gap,bar);
     if (amount > .1) {
       ctx.fillStyle = '#ffe4ac';
@@ -542,8 +574,122 @@ function updateBands() {
     }
     const level = Math.min(0,10*Math.log10(energy*2/.3046));
     band.value.textContent = level < -94 ? '−∞' : String(Math.round(level)).replace('-','−');
-    band.meter.style.transform = 'scaleX(' + Math.max(0,(level+94)/94) + ')';
+    band.target = Math.max(0,(level+94)/94);
   }
+}
+
+const particleView = byId('particles');
+const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)');
+const particleCount = 460;
+let seed = 6459;
+function nextRandom() {
+  seed = (Math.imul(seed,1664525) + 1013904223) >>> 0;
+  return seed / 4294967296;
+}
+const particles = Array.from({length:particleCount}, (_,index) => ({
+  radius: .12 + Math.sqrt(nextRandom()) * 1.72,
+  angle: nextRandom() * Math.PI * 2,
+  phase: nextRandom() * Math.PI * 2,
+  rate: .21 + nextRandom() * .34,
+  size: .7 + nextRandom() * 1.65,
+  color: index % 8 < 4 ? 0 : index % 8 < 7 ? 1 : 2,
+  jump: 0,
+  velocity: 0,
+  x: 0,
+  y: 0,
+  depth: 0,
+  scale: 1,
+}));
+const particleColors = ['#cfb1ff','#ff9abd','#ffe3a5'];
+let stageVisible = true;
+if (typeof IntersectionObserver === 'function') {
+  new IntersectionObserver(([entry]) => { stageVisible = entry.isIntersecting; }).observe(particleView);
+}
+let sceneEnergy = 0;
+let bassFloor = 0;
+let sceneTime = 0;
+let sceneBackground;
+let sceneBackgroundWidth = 0;
+
+function particleFrame(dt) {
+  if (!stageVisible) return;
+  const {ctx,w,h} = plot(particleView);
+  if (w < 2 || h < 2) return;
+  const motion = reduceMotion?.matches ? .28 : 1;
+  sceneTime += dt * motion;
+  const amplitude = live ? Math.hypot(...waveform.subarray(waveform.length - 256)) / 16 : 0;
+  const energy = Math.min(1,amplitude * 5.6);
+  sceneEnergy = easeValue(sceneEnergy, energy, dt, .065,.32);
+  const bass = bands[0].intensity;
+  bassFloor = easeValue(bassFloor,bass,dt,.33,.46);
+  const beat = Math.max(0,bass-bassFloor);
+  const yaw = sceneTime * .26 + .45;
+  const c = Math.cos(yaw), s = Math.sin(yaw);
+  const camera = w * .94;
+  const horizon = h * .57;
+  const perspective = 3.85;
+  if (sceneBackgroundWidth !== w) {
+    sceneBackground = ctx.createRadialGradient(w*.51,h*.48,w*.025,w*.51,h*.53,w*.66);
+    sceneBackground.addColorStop(0,'#26182f');
+    sceneBackground.addColorStop(.58,'#151120');
+    sceneBackground.addColorStop(1,'#100e19');
+    sceneBackgroundWidth = w;
+  }
+  ctx.fillStyle = sceneBackground;
+  ctx.fillRect(0,0,w,h);
+
+  ctx.lineWidth = 1;
+  for (let ring=1;ring<=5;ring++) {
+    const radius = ring * .365;
+    ctx.strokeStyle = ring === 5 ? '#8661a84a' : '#8661a82a';
+    ctx.beginPath();
+    for (let part=0;part<=64;part++) {
+      const angle = part/64 * Math.PI * 2;
+      const z = Math.sin(angle)*radius;
+      const scale = camera / (perspective+z*.88);
+      const x = w*.5 + Math.cos(angle)*radius*scale;
+      const y = horizon + (z*.51+.72)*scale;
+      if (part === 0) ctx.moveTo(x,y);
+      else ctx.lineTo(x,y);
+    }
+    ctx.stroke();
+  }
+
+  for (const p of particles) {
+    const theta = p.angle + sceneTime * p.rate;
+    const x = Math.cos(theta)*p.radius;
+    const z = Math.sin(theta)*p.radius;
+    const rx = x*c - z*s;
+    const rz = x*s + z*c;
+    const band = bands[p.color].intensity;
+    const crest = .5 + .5*Math.sin(sceneTime*(5+p.rate*6)+p.phase+p.radius*2);
+    const focus = 1 - Math.min(.8,p.radius*.36);
+    const target = motion * (sceneEnergy * (.19+.92*crest) + band*.27*crest) * focus;
+    p.velocity += ((target - p.jump) * 46 + beat * crest * 16 * motion) * dt;
+    p.velocity *= Math.exp(-5.5*dt);
+    p.jump = Math.max(0,p.jump + p.velocity*dt);
+    const height = -.65 + p.jump + (.10+.09*Math.sin(sceneTime*1.7+p.phase)) * (1+p.radius*.17);
+    const scale = camera / (perspective + rz*.88 + height*.28);
+    p.x = w*.5 + rx*scale;
+    p.y = horizon + (rz*.51-height*.86)*scale;
+    p.depth = rz;
+    p.scale = scale / (camera/perspective);
+  }
+  particles.sort((a,b) => b.depth-a.depth);
+  for (const p of particles) {
+    const radius = p.size * p.scale * Math.max(.75,w/500);
+    const alpha = Math.min(.96,.25 + p.scale*.25 + p.jump*.23 + sceneEnergy*.18);
+    ctx.fillStyle = particleColors[p.color];
+    ctx.globalAlpha = alpha*.14;
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,radius*2.6,0,Math.PI*2);
+    ctx.fill();
+    ctx.globalAlpha = alpha;
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,radius,0,Math.PI*2);
+    ctx.fill();
+  }
+  ctx.globalAlpha = 1;
 }
 
 requestAnimationFrame(frame);
